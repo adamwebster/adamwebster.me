@@ -24,6 +24,12 @@ The site runs at `http://localhost:3000`.
 - Site name, description and services: `src/lib/site.ts`
 - Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`
 
+## Demos
+
+- `/demos/dashboard/`: subscription dashboard with invented data, held in the
+  browser. Code is in `src/demos/dashboard/`; its case study is at
+  `/work/saas-dashboard/`.
+
 ## Deploy
 
 The build is a folder of static files (`out/`), so any web server or static

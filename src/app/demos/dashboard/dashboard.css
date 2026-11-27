@@ -1,0 +1,39 @@
+/* The demo has its own look. Chart colours are a validated, colour-blind
+   safe set, checked separately for the light and dark surfaces. */
+.dashboard {
+  --background: #f9f9f7;
+  --surface: #fcfcfb;
+  --foreground: #0b0b0b;
+  --muted: #52514e;
+  --border: #e1e0d9;
+  --accent: #1c5cab;
+  --on-accent: #ffffff;
+  --good: #006300;
+  --critical: #b42a2a;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --axis-text: #6b6a65;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dashboard {
+    --background: #0d0d0d;
+    --surface: #1a1a19;
+    --foreground: #f0efec;
+    --muted: #c3c2b7;
+    --border: #2c2c2a;
+    --accent: #6da7ec;
+    --on-accent: #0b0b0b;
+    --good: #0ca30c;
+    --critical: #e66767;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --axis-text: #98968f;
+  }
+}

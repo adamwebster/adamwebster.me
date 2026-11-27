@@ -4,9 +4,25 @@ export interface Project {
   summary: string;
   tools: string[];
   image: { src: string; width: number; height: number; alt: string };
+  /** Case study page, for projects that have one. */
+  href?: string;
 }
 
 export const projects: Project[] = [
+  {
+    title: 'Subscription dashboard',
+    category: 'Front-end demo (concept project)',
+    summary:
+      'A subscription business dashboard with charts, a searchable customer table, and designed loading, empty and error states.',
+    tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      src: '/work/saas-dashboard.svg',
+      width: 600,
+      height: 600,
+      alt: 'Illustration of a dashboard with a line chart and a column chart',
+    },
+    href: '/work/saas-dashboard/',
+  },
   {
     title: 'Northern Caravan logo',
     category: 'Logo design',
