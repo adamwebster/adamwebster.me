@@ -24,6 +24,20 @@ export const projects: Project[] = [
     href: '/work/saas-dashboard/',
   },
   {
+    title: 'Restaurant website',
+    category: 'Website demo (concept project)',
+    summary:
+      'A website for an invented neighbourhood restaurant, with a filterable menu, opening hours and a table booking form.',
+    tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      src: '/work/restaurant-website.svg',
+      width: 600,
+      height: 600,
+      alt: 'Illustration of a restaurant home page with a plate of figs',
+    },
+    href: '/work/restaurant-website/',
+  },
+  {
     title: 'Northern Caravan logo',
     category: 'Logo design',
     summary:

@@ -14,7 +14,9 @@ The site runs at `http://localhost:3000`.
 ## Scripts
 
 - `npm run dev`: start the development server
-- `npm run build`: export the static site to `out/`
+- `npm run build`: export the static site to `out/`, then run
+  `scripts/fix-export-names.mjs` to correct file names that Windows builds get
+  wrong
 - `npm run lint`: run ESLint
 - `npm run typecheck`: check types
 - `npm run format`: run Prettier
@@ -29,6 +31,11 @@ The site runs at `http://localhost:3000`.
 - `/demos/dashboard/`: subscription dashboard with invented data, held in the
   browser. Code is in `src/demos/dashboard/`; its case study is at
   `/work/saas-dashboard/`.
+- `/demos/restaurant/`: website for an invented restaurant, with a menu and a
+  booking form that sends nothing. Code is in `src/demos/restaurant/` (hours and
+  contact details in `info.ts`, dishes in `menu.ts`); its case study is at
+  `/work/restaurant-website/`. The demo pages ask search engines not to index
+  them.
 
 ## Deploy
 

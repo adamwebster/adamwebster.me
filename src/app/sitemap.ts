@@ -4,7 +4,11 @@ import { site } from '@/lib/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/work/', '/work/saas-dashboard/', '/demos/dashboard/'].map(
-    path => ({ url: `${site.url}${path}` }),
-  );
+  return [
+    '/',
+    '/work/',
+    '/work/saas-dashboard/',
+    '/work/restaurant-website/',
+    '/demos/dashboard/',
+  ].map(path => ({ url: `${site.url}${path}` }));
 }

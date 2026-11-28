@@ -1,0 +1,29 @@
+/* The demo restaurant has its own look, scoped to its pages. */
+.restaurant {
+  --background: #faf5ec;
+  --surface: #fffdf8;
+  --foreground: #2a1a1f;
+  --muted: #6b5459;
+  --border: #e4d5c1;
+  --accent: #8a2f4b;
+  --on-accent: #ffffff;
+  --critical: #a32020;
+}
+
+.restaurant .display {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .restaurant {
+    --background: #1a1114;
+    --surface: #251a1e;
+    --foreground: #f4e9e2;
+    --muted: #c4adb0;
+    --border: #46333a;
+    --accent: #eda283;
+    --on-accent: #1a1114;
+    --critical: #ff9a90;
+  }
+}
