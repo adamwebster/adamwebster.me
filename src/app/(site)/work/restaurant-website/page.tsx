@@ -33,7 +33,17 @@ const sections = [
   },
   {
     title: 'How it is built',
-    body: 'Next.js, React, TypeScript and Tailwind CSS, exported as static pages. The restaurant, its menu and its address are invented, and the artwork is drawn for the demo. The booking form is not connected to anything: a real site would send requests to a booking service or by email.',
+    body: 'Next.js, React, TypeScript and Tailwind CSS, exported as static pages. The restaurant, its menu and its address are invented. The photographs are free stock images and the map is drawn for the demo. The booking form is not connected to anything: a real site would send requests to a booking service or by email.',
+  },
+  {
+    title: 'Photographs',
+    body: 'From Unsplash.',
+    items: [
+      'Dining room by takahiro taguchi',
+      'Figs by Oli Bekh',
+      'Roast chicken by Nathan Dumlao',
+      'Filled pasta by Janesca',
+    ],
   },
 ];
 

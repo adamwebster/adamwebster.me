@@ -93,7 +93,7 @@ function Confirmation({
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-6">
+    <div className="rise rounded-2xl border border-border bg-background p-6">
       <h3 ref={heading} tabIndex={-1} className="display text-2xl">
         Your table is requested
       </h3>

@@ -8,11 +8,48 @@
   --accent: #8a2f4b;
   --on-accent: #ffffff;
   --critical: #a32020;
+  --shadow: 0 18px 40px -24px rgb(74 24 44 / 0.45);
 }
 
 .restaurant .display {
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.restaurant .eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Dark bands look the same in both colour schemes. */
+.restaurant .band {
+  --surface: rgb(255 255 255 / 0.08);
+  --foreground: #fbeee2;
+  --muted: #e2c8c4;
+  --border: rgb(255 255 255 / 0.18);
+  --accent: #f4b18c;
+  --on-accent: #2a0f1b;
+  background:
+    radial-gradient(
+      60% 80% at 82% 30%,
+      rgb(214 117 66 / 0.38),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 70% at 0% 100%,
+      rgb(111 125 69 / 0.28),
+      transparent 70%
+    ),
+    linear-gradient(150deg, #4a182f, #1f0b15);
+  color: var(--foreground);
+}
+
+.restaurant .lift {
+  box-shadow: var(--shadow);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,5 +62,37 @@
     --accent: #eda283;
     --on-accent: #1a1114;
     --critical: #ff9a90;
+    --shadow: 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  }
+}
+
+/* Movement is decoration only, and is left out for anyone who asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant .rise {
+    animation: restaurant-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .restaurant .hover-lift {
+    transition: transform 0.25s ease;
+  }
+
+  .restaurant .hover-lift:hover {
+    transform: translateY(-6px);
+  }
+
+  @supports (animation-timeline: view()) {
+    .restaurant .reveal {
+      animation: restaurant-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes restaurant-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
   }
 }

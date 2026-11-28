@@ -2,17 +2,26 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { LineChart, StackedColumns } from './charts';
+import { LineChart, Sparkline, StackedColumns } from './charts';
 import {
   CURRENT_MONTH,
+  Customer,
   money,
   monthLabel,
   monthlySeries,
   PLANS,
+  revenueByPlan,
   summarize,
 } from './data';
 import { Scenario, useSimulatedRequest, useStore } from './store';
-import { Card, EmptyState, ErrorState, fieldClass, Skeleton } from './ui';
+import {
+  Avatar,
+  Card,
+  EmptyState,
+  ErrorState,
+  fieldClass,
+  Skeleton,
+} from './ui';
 
 const RANGES = [3, 6, 12] as const;
 
@@ -22,6 +31,7 @@ function Stat({
   change,
   goodWhenUp = true,
   against,
+  trend,
 }: {
   label: string;
   value: string;
@@ -29,17 +39,22 @@ function Stat({
   change: { text: string; direction: number };
   goodWhenUp?: boolean;
   against: string;
+  trend: number[];
 }) {
   const good = change.direction > 0 === goodWhenUp;
   return (
     <Card>
       <h2 className="text-sm text-muted">{label}</h2>
-      <p className="mt-1 text-3xl font-semibold">{value}</p>
+      <p className="mt-1 text-3xl font-semibold tracking-tight">{value}</p>
       <p className="mt-2 text-sm text-muted">
         {change.direction === 0 ? (
           'No change'
         ) : (
-          <span className={good ? 'text-good' : 'text-critical'}>
+          <span
+            className={`inline-block rounded-full px-2 py-0.5 font-medium ${
+              good ? 'bg-good/10 text-good' : 'bg-critical/10 text-critical'
+            }`}
+          >
             <span aria-hidden="true">{change.direction > 0 ? '▲' : '▼'} </span>
             <span className="sr-only">
               {change.direction > 0 ? 'Up ' : 'Down '}
@@ -49,6 +64,7 @@ function Stat({
         )}{' '}
         {against}
       </p>
+      <Sparkline values={trend} />
     </Card>
   );
 }
@@ -59,6 +75,76 @@ function change(now: number, before: number, format: (n: number) => string) {
     text: format(Math.abs(difference)),
     direction: Math.sign(difference),
   };
+}
+
+function PlanRevenue({ rows }: { rows: ReturnType<typeof revenueByPlan> }) {
+  const total = rows.reduce((sum, row) => sum + row.mrr, 0) || 1;
+  return (
+    <Card title="Revenue by plan this month" className="sm:col-span-2">
+      <ul className="space-y-5">
+        {rows.map((row, i) => (
+          <li key={row.plan}>
+            <div className="flex justify-between gap-3 text-sm">
+              <p>
+                <span className="font-medium">{row.plan}</span>{' '}
+                <span className="text-muted">
+                  {row.paying} {row.paying === 1 ? 'customer' : 'customers'}
+                </span>
+              </p>
+              <p className="tabular-nums">
+                <span className="font-medium">{money(row.mrr)}</span>{' '}
+                <span className="text-muted">
+                  {Math.round((row.mrr / total) * 100)}%
+                </span>
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              className="mt-2 h-2 rounded-full bg-(--grid)"
+            >
+              <div
+                className="widen h-full rounded-full"
+                style={{
+                  width: `${(row.mrr / total) * 100}%`,
+                  background: `var(--series-${i + 1})`,
+                }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function RecentSignups({ customers }: { customers: Customer[] }) {
+  const recent = [...customers]
+    .sort((a, b) => b.joined - a.joined || b.id - a.id)
+    .slice(0, 5);
+  return (
+    <Card title="Newest signups" className="sm:col-span-2">
+      <ul className="divide-y divide-border">
+        {recent.map(c => (
+          <li key={c.id} className="flex items-center gap-3 py-2">
+            <Avatar name={c.company} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{c.company}</p>
+              <p className="text-sm text-muted">
+                {c.plan} · {c.status}
+              </p>
+            </div>
+            <p className="text-sm text-muted">{monthLabel(c.joined)}</p>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/demos/dashboard/customers/"
+        className="mt-3 inline-block text-sm font-medium text-accent hover:underline"
+      >
+        View all customers
+      </Link>
+    </Card>
+  );
 }
 
 export function Overview() {
@@ -76,6 +162,11 @@ export function Overview() {
   const before = summarize(series, CURRENT_MONTH - months, months);
   const labels = visible.map(m => monthLabel(m.month));
   const against = `vs previous ${months} months`;
+  const added = visible.map(m => PLANS.reduce((n, p) => n + m.newByPlan[p], 0));
+  // Cancellations as a share of the customers paying a month earlier.
+  const churnTrend = visible.map(
+    m => m.cancelled / (series[m.month - 1]?.paying || 1),
+  );
 
   return (
     <>
@@ -139,18 +230,21 @@ export function Overview() {
               value={money(now.mrr)}
               change={change(now.mrr, before.mrr, money)}
               against={`vs ${months} months ago`}
+              trend={visible.map(m => m.mrr)}
             />
             <Stat
               label="Paying customers"
               value={now.paying.toLocaleString('en-US')}
               change={change(now.paying, before.paying, String)}
               against={`vs ${months} months ago`}
+              trend={visible.map(m => m.paying)}
             />
             <Stat
               label="New paying customers"
               value={String(now.added)}
               change={change(now.added, before.added, String)}
               against={against}
+              trend={added}
             />
             <Stat
               label="Average monthly churn"
@@ -162,6 +256,7 @@ export function Overview() {
               )}
               goodWhenUp={false}
               against={against}
+              trend={churnTrend}
             />
             <Card title="Recurring revenue (USD)" className="sm:col-span-2">
               <LineChart
@@ -181,6 +276,8 @@ export function Overview() {
                 }))}
               />
             </Card>
+            <PlanRevenue rows={revenueByPlan(customers)} />
+            <RecentSignups customers={customers} />
           </div>
         )}
       </div>

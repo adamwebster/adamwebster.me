@@ -157,6 +157,16 @@ export function monthlySeries(customers: Customer[]): MonthPoint[] {
   });
 }
 
+/** This month's recurring revenue, split by plan. */
+export function revenueByPlan(customers: Customer[]) {
+  return PLANS.map(plan => {
+    const paying = customers.filter(
+      c => c.plan === plan && isPaying(c, CURRENT_MONTH),
+    ).length;
+    return { plan, paying, mrr: paying * PLAN_PRICE[plan] };
+  });
+}
+
 export interface Summary {
   mrr: number;
   paying: number;

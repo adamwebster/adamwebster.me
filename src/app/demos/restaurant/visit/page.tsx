@@ -3,16 +3,26 @@ import { MapArt } from '@/demos/restaurant/art';
 import { BookingForm } from '@/demos/restaurant/BookingForm';
 import { HoursList } from '@/demos/restaurant/Hours';
 import { restaurant } from '@/demos/restaurant/info';
+import { containerClass } from '@/demos/restaurant/styles';
 
 export const metadata: Metadata = { title: 'Visit and book' };
 
 export default function RestaurantVisit() {
   return (
-    <div className="py-12">
-      <h1 className="display text-4xl">Visit and book</h1>
-      <div className="mt-10 grid gap-12 md:grid-cols-2">
-        <section id="book" aria-labelledby="book-title">
-          <h2 id="book-title" className="display mb-4 text-2xl">
+    <>
+      <div className="band px-6 py-16 text-center">
+        <p className="eyebrow rise">Tuesday to Sunday</p>
+        <h1 className="display rise mt-2 text-5xl">Visit and book</h1>
+      </div>
+      <div
+        className={`${containerClass} grid items-start gap-12 py-16 md:grid-cols-2`}
+      >
+        <section
+          id="book"
+          aria-labelledby="book-title"
+          className="lift scroll-mt-28 rounded-3xl border border-border bg-surface p-6 sm:p-8"
+        >
+          <h2 id="book-title" className="display mb-4 text-3xl">
             Book a table
           </h2>
           <BookingForm />
@@ -24,7 +34,7 @@ export default function RestaurantVisit() {
           </section>
           <section>
             <h2 className="display mb-3 text-2xl">Find us</h2>
-            <MapArt className="w-full rounded-lg border border-border" />
+            <MapArt className="lift w-full rounded-2xl border border-border" />
             <address className="mt-3 not-italic">
               {restaurant.street}, {restaurant.town}
               <br />
@@ -35,6 +45,6 @@ export default function RestaurantVisit() {
           </section>
         </div>
       </div>
-    </div>
+    </>
   );
 }

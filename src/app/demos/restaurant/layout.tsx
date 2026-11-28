@@ -36,13 +36,15 @@ export default function RestaurantLayout({
         </Link>
       </p>
       <Header />
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16">
+      <main id="main" className="flex-1">
         {children}
       </main>
-      <footer className="border-t border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-4 px-6 py-8 text-sm">
+      <footer className="band">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-6 px-6 py-12 text-sm text-muted">
           <address className="not-italic">
-            <span className="display block text-lg">{restaurant.name}</span>
+            <span className="display mb-1 block text-2xl text-foreground">
+              {restaurant.name}
+            </span>
             {restaurant.street}, {restaurant.town}
           </address>
           <p className="flex flex-col">

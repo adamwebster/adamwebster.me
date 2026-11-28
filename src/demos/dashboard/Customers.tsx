@@ -13,6 +13,7 @@ import {
 } from './data';
 import { useSimulatedRequest, useStore } from './store';
 import {
+  Avatar,
   buttonClass,
   EmptyState,
   ErrorState,
@@ -41,9 +42,9 @@ const sortValue: Record<SortKey, (c: Customer) => string | number> = {
 };
 
 const STATUS_MARK: Record<Status, { icon: string; className: string }> = {
-  Active: { icon: '●', className: 'text-good' },
-  Trial: { icon: '◐', className: 'text-accent' },
-  Cancelled: { icon: '○', className: 'text-muted' },
+  Active: { icon: '●', className: 'bg-good/10 text-good' },
+  Trial: { icon: '◐', className: 'bg-accent/10 text-accent' },
+  Cancelled: { icon: '○', className: 'bg-muted/10 text-muted' },
 };
 
 export function Customers() {
@@ -177,7 +178,7 @@ export function Customers() {
           </EmptyState>
         ) : (
           <>
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+            <div className="card rise overflow-x-auto rounded-xl border border-border bg-surface">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Customers</caption>
                 <thead className="border-b border-border">
@@ -228,28 +229,32 @@ export function Customers() {
                   {rows.map(c => (
                     <tr
                       key={c.id}
-                      className="border-b border-border last:border-0"
+                      className="border-b border-border transition-colors last:border-0 hover:bg-accent/5"
                     >
                       <th scope="row" className="px-4 py-3 font-normal">
-                        <button
-                          type="button"
-                          className="text-left font-medium text-accent hover:underline"
-                          onClick={() => setSelected(c.id)}
-                        >
-                          {c.company}
-                        </button>
+                        <div className="flex items-center gap-3">
+                          <Avatar name={c.company} />
+                          <button
+                            type="button"
+                            className="text-left font-medium text-accent hover:underline"
+                            onClick={() => setSelected(c.id)}
+                          >
+                            {c.company}
+                          </button>
+                        </div>
                       </th>
                       <td className={`px-4 py-3 ${COLUMNS[1].className}`}>
                         {c.plan}
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          aria-hidden="true"
-                          className={STATUS_MARK[c.status].className}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_MARK[c.status].className}`}
                         >
-                          {STATUS_MARK[c.status].icon}{' '}
+                          <span aria-hidden="true">
+                            {STATUS_MARK[c.status].icon}
+                          </span>
+                          {c.status}
                         </span>
-                        {c.status}
                       </td>
                       <td
                         className={`px-4 py-3 tabular-nums ${COLUMNS[3].className}`}

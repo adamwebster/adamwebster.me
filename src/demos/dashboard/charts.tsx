@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useId, useState } from 'react';
 
 const HEIGHT = 240;
 const PAD = { top: 12, right: 12, bottom: 28, left: 48 };
@@ -183,6 +183,42 @@ function DataTable({
   );
 }
 
+const toPath = (points: { x: number; y: number }[]) =>
+  points.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join('');
+
+/**
+ * The shape of a trend, without axes. Decorative: the figure and its change
+ * are written next to it.
+ */
+export function Sparkline({ values }: { values: number[] }) {
+  const low = Math.min(...values);
+  const spread = Math.max(...values) - low;
+  const line = toPath(
+    values.map((value, i) => ({
+      x: (i / Math.max(values.length - 1, 1)) * 100,
+      y: spread ? 30 - ((value - low) / spread) * 28 : 16,
+    })),
+  );
+
+  return (
+    <svg
+      viewBox="0 0 100 32"
+      preserveAspectRatio="none"
+      className="fade mt-3 h-8 w-full"
+      aria-hidden="true"
+    >
+      <path d={`${line}L100,32L0,32Z`} fill="var(--series-1)" opacity={0.1} />
+      <path
+        d={line}
+        fill="none"
+        stroke="var(--series-1)"
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
 export function LineChart({
   label,
   labels,
@@ -195,12 +231,13 @@ export function LineChart({
   format: (value: number) => string;
 }) {
   const { ref, width, band, index, events } = useChart(values.length);
+  const fill = useId();
   const max = niceMax(Math.max(...values));
   const points = values.map((value, i) => ({
     x: PAD.left + band * (i + 0.5),
     y: PAD.top + PLOT_HEIGHT * (1 - value / max),
   }));
-  const line = points.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join('');
+  const line = toPath(points);
   const base = PAD.top + PLOT_HEIGHT;
   const last = points.length - 1;
   const marker = points[index ?? last];
@@ -218,12 +255,18 @@ export function LineChart({
         {width > 0 && (
           <svg width={width} height={HEIGHT} aria-hidden="true">
             <Axes width={width} max={max} labels={labels} band={band} />
+            <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="var(--series-1)" stopOpacity={0.28} />
+              <stop offset="1" stopColor="var(--series-1)" stopOpacity={0} />
+            </linearGradient>
             <path
+              className="fade"
               d={`${line}L${points[last].x},${base}L${points[0].x},${base}Z`}
-              fill="var(--series-1)"
-              opacity={0.1}
+              fill={`url(#${fill})`}
             />
             <path
+              className="draw"
+              pathLength={1}
               d={line}
               fill="none"
               stroke="var(--series-1)"
@@ -327,6 +370,8 @@ export function StackedColumns({
               return (
                 <g
                   key={month}
+                  className="grow"
+                  style={{ animationDelay: `${i * 40}ms` }}
                   opacity={index === null || index === i ? 1 : 0.45}
                 >
                   {series.map((s, si) => {

@@ -4,8 +4,13 @@ export interface Dish {
   price: number;
   vegetarian?: boolean;
   glutenFree?: boolean;
-  /** Shown on the home page. */
-  featured?: boolean;
+  /** Dishes with a photograph are shown on the home page. */
+  photo?: {
+    src: string;
+    alt: string;
+    /** Which part to keep when the picture is cropped. */
+    position?: string;
+  };
 }
 
 export interface Course {
@@ -24,7 +29,11 @@ export const MENU: Course[] = [
         price: 11,
         vegetarian: true,
         glutenFree: true,
-        featured: true,
+        photo: {
+          src: '/demos/restaurant/figs.jpg',
+          alt: 'Fresh figs, some sliced onto buttered bread',
+          position: '50% 62%',
+        },
       },
       {
         name: 'Sourdough and cultured butter',
@@ -48,14 +57,21 @@ export const MENU: Course[] = [
         description: 'Pan juices, bitter leaves',
         price: 24,
         glutenFree: true,
-        featured: true,
+        photo: {
+          src: '/demos/restaurant/chicken.jpg',
+          alt: 'Roast chicken with greens and thyme on a plate',
+          position: '50% 52%',
+        },
       },
       {
         name: 'Squash and sage agnolotti',
         description: 'Brown butter, toasted hazelnuts',
         price: 21,
         vegetarian: true,
-        featured: true,
+        photo: {
+          src: '/demos/restaurant/agnolotti.jpg',
+          alt: 'Filled pasta with fried sage leaves',
+        },
       },
       {
         name: 'Braised short rib',

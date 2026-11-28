@@ -15,7 +15,7 @@ export function Header() {
   const trimmed = (path: string) => path.replace(/\/$/, '');
 
   return (
-    <header className="border-b border-border">
+    <header className="z-20 border-b border-border bg-background/85 backdrop-blur md:sticky md:top-0">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-5">
         <Link href={BASE} className="display text-2xl">
           {restaurant.name}
