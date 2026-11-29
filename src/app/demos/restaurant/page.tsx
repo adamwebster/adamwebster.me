@@ -4,11 +4,8 @@ import { HoursList, TodayHours } from '@/demos/restaurant/Hours';
 import { BASE, restaurant } from '@/demos/restaurant/info';
 import { Dish, MENU } from '@/demos/restaurant/menu';
 import { DietaryMarks } from '@/demos/restaurant/MenuList';
-import {
-  buttonClass,
-  containerClass,
-  secondaryButtonClass,
-} from '@/demos/restaurant/styles';
+import { containerClass } from '@/demos/restaurant/styles';
+import { buttonStyles, Card } from '@/design-system';
 
 const featured = MENU.flatMap(course => course.dishes).filter(
   (dish): dish is Dish & Required<Pick<Dish, 'photo'>> => Boolean(dish.photo),
@@ -47,7 +44,7 @@ export default function RestaurantHome() {
         {/* Darkens the photograph enough to read the text on top of it. */}
         <div className="absolute inset-0 -z-10 bg-[#1f0b15]/55 md:bg-transparent md:bg-linear-to-r md:from-[#1f0b15]/95 md:via-[#1f0b15]/75 md:to-[#1f0b15]/25" />
         <div className={`${containerClass} py-24 md:py-36`}>
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <p className="rise inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm backdrop-blur">
               <span
                 aria-hidden="true"
@@ -70,10 +67,13 @@ export default function RestaurantHome() {
               small, changes with the market, and the bread is baked here.
             </p>
             <div className="rise mt-9 flex flex-wrap gap-3" style={delay(0.3)}>
-              <Link href={`${BASE}visit/#book`} className={buttonClass}>
+              <Link href={`${BASE}visit/#book`} className={buttonStyles()}>
                 Book a table
               </Link>
-              <Link href={`${BASE}menu/`} className={secondaryButtonClass}>
+              <Link
+                href={`${BASE}menu/`}
+                className={buttonStyles({ variant: 'secondary' })}
+              >
                 See the menu
               </Link>
             </div>
@@ -97,7 +97,10 @@ export default function RestaurantHome() {
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {featured.map(dish => (
             <li key={dish.name} className="reveal">
-              <div className="hover-lift lift flex h-full flex-col items-center overflow-hidden rounded-3xl border border-border bg-surface pb-8 text-center">
+              <Card
+                flush
+                className="hover-lift flex h-full flex-col items-center overflow-hidden pb-8 text-center"
+              >
                 <Image
                   src={dish.photo.src}
                   alt={dish.photo.alt}
@@ -112,7 +115,7 @@ export default function RestaurantHome() {
                   ${dish.price}
                   <DietaryMarks dish={dish} />
                 </p>
-              </div>
+              </Card>
             </li>
           ))}
         </ul>
@@ -121,8 +124,11 @@ export default function RestaurantHome() {
       <section className="border-y border-border bg-surface">
         <ol className={`${containerClass} grid gap-10 py-16 md:grid-cols-3`}>
           {PRINCIPLES.map((item, i) => (
-            <li key={item.title} className="reveal">
-              <p aria-hidden="true" className="display text-5xl text-accent">
+            <li key={item.title} className="reveal border-t border-border pt-6">
+              <p
+                aria-hidden="true"
+                className="display text-4xl italic text-accent"
+              >
                 {i + 1}
               </p>
               <h2 className="display mt-3 text-2xl">{item.title}</h2>
@@ -133,19 +139,22 @@ export default function RestaurantHome() {
       </section>
 
       <section className={`${containerClass} py-20`}>
-        <div className="band reveal lift grid gap-10 rounded-3xl p-8 md:grid-cols-2 md:p-12">
+        <Card className="band reveal grid gap-10 border-0 p-8 md:grid-cols-2 md:p-12">
           <div className="self-center">
             <p className="eyebrow">Visit</p>
             <h2 className="display mt-2 text-4xl">Come and eat with us</h2>
             <p className="mt-4 text-muted">
               {restaurant.street}, {restaurant.town}
             </p>
-            <Link href={`${BASE}visit/#book`} className={`mt-8 ${buttonClass}`}>
+            <Link
+              href={`${BASE}visit/#book`}
+              className={buttonStyles({ className: 'mt-8' })}
+            >
               Reserve your table
             </Link>
           </div>
           <HoursList />
-        </div>
+        </Card>
       </section>
     </>
   );

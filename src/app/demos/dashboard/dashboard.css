@@ -41,8 +41,10 @@
   }
 }
 
-.dashboard .card {
-  box-shadow: var(--shadow);
+.dashboard {
+  --heading-tracking: -0.01em;
+  --card-title-size: 0.9375rem;
+  --card-shadow: var(--shadow);
 }
 
 /* A deep blue panel, the same in both colour schemes. */
@@ -59,12 +61,6 @@
     animation: dashboard-rise 0.5s ease-out both;
   }
 
-  .dashboard .card {
-    transition:
-      box-shadow 0.2s,
-      border-color 0.2s;
-  }
-
   .dashboard .draw {
     stroke-dasharray: 1;
     animation: dashboard-draw 1s ease-out both;
@@ -74,7 +70,7 @@
     animation: dashboard-fade 0.8s 0.4s ease-out both;
   }
 
-  .dashboard .grow {
+  .dashboard .grow-bar {
     animation: dashboard-grow 0.6s ease-out both;
     transform-box: fill-box;
     transform-origin: bottom;

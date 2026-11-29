@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Card } from '@/design-system';
 import { services, site } from '@/lib/site';
 
 export default function HomePage() {
@@ -37,13 +38,10 @@ export default function HomePage() {
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {services.map(service => (
-            <li
-              key={service.title}
-              className="rounded-lg border border-border bg-surface p-6"
-            >
+            <Card as="li" key={service.title}>
               <h3 className="font-semibold">{service.title}</h3>
               <p className="mt-2 text-muted">{service.summary}</p>
-            </li>
+            </Card>
           ))}
         </ul>
       </section>

@@ -26,6 +26,11 @@ The site runs at `http://localhost:3000`.
 - Site name, description and services: `src/lib/site.ts`
 - Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`
 
+## Design system
+
+Shared components themed by CSS tokens are in `src/design-system/`; its
+`README.md` lists the components and tokens.
+
 ## Demos
 
 - `/demos/dashboard/`: subscription dashboard with invented data, held in the

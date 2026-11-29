@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Nav } from '@/design-system';
 import { site } from '@/lib/site';
 import { Logo } from './Logo';
 
@@ -10,11 +11,11 @@ export function Header() {
           <Logo className="h-7 w-7 text-accent" />
           {site.name}
         </Link>
-        <nav aria-label="Main">
-          <Link href="/work/" className="text-muted hover:text-foreground">
-            Work
-          </Link>
-        </nav>
+        <Nav
+          label="Main"
+          linkAs={Link}
+          items={[{ href: '/work/', label: 'Work' }]}
+        />
       </div>
     </header>
   );

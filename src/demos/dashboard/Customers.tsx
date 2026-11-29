@@ -1,5 +1,18 @@
 'use client';
 
+import {
+  Button,
+  Card,
+  EmptyState,
+  ErrorState,
+  Field,
+  Input,
+  Pagination,
+  Select,
+  Skeleton,
+  SortHeader,
+  Table,
+} from '@/design-system';
 import { useState } from 'react';
 import { AddCustomer, CustomerDetail } from './CustomerDialogs';
 import {
@@ -12,15 +25,7 @@ import {
   STATUSES,
 } from './data';
 import { useSimulatedRequest, useStore } from './store';
-import {
-  Avatar,
-  buttonClass,
-  EmptyState,
-  ErrorState,
-  fieldClass,
-  primaryButtonClass,
-  Skeleton,
-} from './ui';
+import { Avatar } from './ui';
 
 const PAGE_SIZE = 10;
 
@@ -100,32 +105,23 @@ export function Customers() {
     options: readonly string[],
     onChange: (value: string) => void,
   ) => (
-    <label className="text-sm">
-      <span className="mb-1 block text-muted">{label}</span>
-      <select
-        className={fieldClass}
+    <Field label={label} quiet>
+      <Select
+        options={[
+          { value: '', label: 'All' },
+          ...options.map(option => ({ value: option, label: option })),
+        ]}
         value={value}
-        onChange={e => onChange(e.target.value)}
-      >
-        <option value="">All</option>
-        {options.map(option => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
-    </label>
+        onChange={onChange}
+      />
+    </Field>
   );
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">Customers</h1>
-        <button
-          type="button"
-          className={primaryButtonClass}
-          onClick={() => setAdding(true)}
-        >
-          Add customer
-        </button>
+        <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
+        <Button onClick={() => setAdding(true)}>Add customer</Button>
       </div>
 
       <p role="status" className="mt-2 text-sm text-good empty:hidden">
@@ -133,16 +129,14 @@ export function Customers() {
       </p>
 
       <div className="mt-4 flex flex-wrap items-end gap-3">
-        <label className="grow text-sm sm:max-w-xs">
-          <span className="mb-1 block text-muted">Search</span>
-          <input
+        <Field label="Search" quiet className="grow sm:max-w-xs">
+          <Input
             type="search"
-            className={fieldClass}
             placeholder="Company or email"
             value={search}
             onChange={e => filter(setSearch)(e.target.value)}
           />
-        </label>
+        </Field>
         {select('Plan', plan, PLANS, filter(setPlan))}
         {select('Status', status, STATUSES, filter(setStatus))}
       </div>
@@ -161,92 +155,84 @@ export function Customers() {
             ))}
           </div>
         ) : shown === 'error' ? (
-          <ErrorState onRetry={() => setScenario('sample')} />
+          <ErrorState
+            title="We couldn’t load this data"
+            action={
+              <Button variant="secondary" onClick={() => setScenario('sample')}>
+                Try again
+              </Button>
+            }
+          >
+            This is a simulated error. In a real product, check your connection
+            and try again.
+          </ErrorState>
         ) : customers.length === 0 ? (
           <EmptyState title="No customers yet">
             Use “Add customer” to create your first one.
           </EmptyState>
         ) : matches.length === 0 ? (
-          <EmptyState title="No customers match these filters">
-            <button
-              type="button"
-              className={`mt-3 ${buttonClass}`}
-              onClick={clearFilters}
-            >
-              Clear filters
-            </button>
-          </EmptyState>
+          <EmptyState
+            title="No customers match these filters"
+            action={
+              <Button variant="secondary" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            }
+          />
         ) : (
           <>
-            <div className="card rise overflow-x-auto rounded-xl border border-border bg-surface">
-              <table className="w-full text-left text-sm">
-                <caption className="sr-only">Customers</caption>
-                <thead className="border-b border-border">
+            <Card flush className="rise overflow-hidden">
+              <Table caption="Customers">
+                <thead>
                   <tr>
-                    {COLUMNS.map(({ key, label, className }) => (
-                      <th
-                        key={key}
-                        scope="col"
-                        className={`px-4 py-3 font-medium ${className}`}
-                        aria-sort={
-                          sort.key === key
-                            ? sort.ascending
-                              ? 'ascending'
-                              : 'descending'
-                            : undefined
-                        }
-                      >
-                        {key === 'status' ? (
-                          label
-                        ) : (
-                          <button
-                            type="button"
-                            className="font-medium hover:text-accent"
-                            onClick={() => {
-                              setSort({
-                                key,
-                                ascending:
-                                  sort.key === key ? !sort.ascending : true,
-                              });
-                              setPage(0);
-                            }}
-                          >
-                            {label}
-                            <span aria-hidden="true">
-                              {sort.key === key
-                                ? sort.ascending
-                                  ? ' ↑'
-                                  : ' ↓'
-                                : ' ↕'}
-                            </span>
-                          </button>
-                        )}
-                      </th>
-                    ))}
+                    {COLUMNS.map(({ key, label, className }) =>
+                      key === 'status' ? (
+                        <th key={key} scope="col" className={className}>
+                          {label}
+                        </th>
+                      ) : (
+                        <SortHeader
+                          key={key}
+                          className={className}
+                          direction={
+                            sort.key !== key
+                              ? undefined
+                              : sort.ascending
+                                ? 'ascending'
+                                : 'descending'
+                          }
+                          onSort={() => {
+                            setSort({
+                              key,
+                              ascending:
+                                sort.key === key ? !sort.ascending : true,
+                            });
+                            setPage(0);
+                          }}
+                        >
+                          {label}
+                        </SortHeader>
+                      ),
+                    )}
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map(c => (
-                    <tr
-                      key={c.id}
-                      className="border-b border-border transition-colors last:border-0 hover:bg-accent/5"
-                    >
-                      <th scope="row" className="px-4 py-3 font-normal">
+                    <tr key={c.id}>
+                      <th scope="row">
                         <div className="flex items-center gap-3">
                           <Avatar name={c.company} />
-                          <button
-                            type="button"
-                            className="text-left font-medium text-accent hover:underline"
+                          <Button
+                            variant="link"
+                            className="text-left font-medium no-underline hover:underline"
                             onClick={() => setSelected(c.id)}
                           >
                             {c.company}
-                          </button>
+                          </Button>
                         </div>
                       </th>
-                      <td className={`px-4 py-3 ${COLUMNS[1].className}`}>
-                        {c.plan}
-                      </td>
-                      <td className="px-4 py-3">
+                      <td className={COLUMNS[1].className}>{c.plan}</td>
+                      <td>
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_MARK[c.status].className}`}
                         >
@@ -256,43 +242,24 @@ export function Customers() {
                           {c.status}
                         </span>
                       </td>
-                      <td
-                        className={`px-4 py-3 tabular-nums ${COLUMNS[3].className}`}
-                      >
+                      <td className={`tabular-nums ${COLUMNS[3].className}`}>
                         {money(PLAN_PRICE[c.plan])}
                       </td>
-                      <td className={`px-4 py-3 ${COLUMNS[4].className}`}>
+                      <td className={COLUMNS[4].className}>
                         {monthLabel(c.joined)}
                       </td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-              <p className="text-muted" aria-live="polite">
-                {current * PAGE_SIZE + 1}–{current * PAGE_SIZE + rows.length} of{' '}
-                {matches.length}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  className={buttonClass}
-                  disabled={current === 0}
-                  onClick={() => setPage(current - 1)}
-                >
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  className={buttonClass}
-                  disabled={current >= pages - 1}
-                  onClick={() => setPage(current + 1)}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
+              </Table>
+            </Card>
+            <Pagination
+              className="mt-3"
+              page={current}
+              pageSize={PAGE_SIZE}
+              total={matches.length}
+              onChange={setPage}
+            />
           </>
         )}
       </div>

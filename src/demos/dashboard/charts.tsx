@@ -1,5 +1,6 @@
 'use client';
 
+import { Disclosure, Table } from '@/design-system';
 import { useCallback, useId, useState } from 'react';
 
 const HEIGHT = 240;
@@ -19,7 +20,7 @@ function niceMax(value: number) {
 
 const compact = (value: number) =>
   value.toLocaleString('en-US', {
-    notation: value >= 10000 ? 'compact' : 'standard',
+    notation: value >= 1000 ? 'compact' : 'standard',
     maximumFractionDigits: 1,
   });
 
@@ -152,34 +153,28 @@ function DataTable({
   rows: string[][];
 }) {
   return (
-    <details className="mt-3 text-sm">
-      <summary className="cursor-pointer text-muted">View as table</summary>
-      <div className="mt-2 overflow-x-auto">
-        <table className="w-full text-left tabular-nums">
-          <caption className="sr-only">{caption}</caption>
-          <thead>
-            <tr>
-              {head.map(cell => (
-                <th key={cell} scope="col" className="py-1 pr-4 font-medium">
-                  {cell}
-                </th>
+    <Disclosure summary="View as table" className="mt-3 text-sm">
+      <Table caption={caption} compact>
+        <thead>
+          <tr>
+            {head.map(cell => (
+              <th key={cell} scope="col">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row[0]}>
+              {row.map((cell, i) => (
+                <td key={i}>{cell}</td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {rows.map(row => (
-              <tr key={row[0]} className="border-t border-border">
-                {row.map((cell, i) => (
-                  <td key={i} className="py-1 pr-4">
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </details>
+          ))}
+        </tbody>
+      </Table>
+    </Disclosure>
   );
 }
 
@@ -370,7 +365,7 @@ export function StackedColumns({
               return (
                 <g
                   key={month}
-                  className="grow"
+                  className="grow-bar"
                   style={{ animationDelay: `${i * 40}ms` }}
                   opacity={index === null || index === i ? 1 : 0.45}
                 >

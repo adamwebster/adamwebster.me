@@ -11,7 +11,15 @@ import {
   slotsFor,
   weekdayOf,
 } from './info';
-import { buttonClass, fieldClass, secondaryButtonClass } from './styles';
+import {
+  Button,
+  Card,
+  DatePicker,
+  Field,
+  Input,
+  Select,
+  Textarea,
+} from '@/design-system';
 import { useNow } from './useNow';
 
 const EMPTY = {
@@ -24,7 +32,7 @@ const EMPTY = {
 };
 
 type Values = typeof EMPTY;
-type Field = keyof Values;
+type Name = keyof Values;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,53 +42,6 @@ const longDate = (value: string) =>
     month: 'long',
     day: 'numeric',
   });
-
-function FormField({
-  id,
-  label,
-  error,
-  hint,
-  className = '',
-  children,
-}: {
-  id: Field;
-  label: string;
-  error?: string;
-  hint?: string;
-  className?: string;
-  children: (props: {
-    id: string;
-    name: Field;
-    className: string;
-    'aria-invalid': boolean;
-    'aria-describedby': string | undefined;
-  }) => React.ReactNode;
-}) {
-  const message = error ?? hint;
-  const messageId = `booking-${id}-message`;
-  return (
-    <div className={className}>
-      <label htmlFor={`booking-${id}`} className="mb-1 block font-medium">
-        {label}
-      </label>
-      {children({
-        id: `booking-${id}`,
-        name: id,
-        className: `${fieldClass} ${error ? 'border-critical' : 'border-border'}`,
-        'aria-invalid': Boolean(error),
-        'aria-describedby': message ? messageId : undefined,
-      })}
-      {message && (
-        <p
-          id={messageId}
-          className={`mt-1 text-sm ${error ? 'text-critical' : 'text-muted'}`}
-        >
-          {message}
-        </p>
-      )}
-    </div>
-  );
-}
 
 function Confirmation({
   booking,
@@ -93,7 +54,7 @@ function Confirmation({
   useEffect(() => heading.current?.focus(), []);
 
   return (
-    <div className="rise rounded-2xl border border-border bg-background p-6">
+    <Card tone="inset" className="rise rounded-2xl">
       <h3 ref={heading} tabIndex={-1} className="display text-2xl">
         Your table is requested
       </h3>
@@ -106,14 +67,10 @@ function Confirmation({
         This is a demo, so nothing was sent and no table is held. On a real
         site, a confirmation would go to {booking.email.trim()}.
       </p>
-      <button
-        type="button"
-        className={`mt-5 ${secondaryButtonClass}`}
-        onClick={onReset}
-      >
+      <Button variant="secondary" className="mt-5" onClick={onReset}>
         Make another booking
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }
 
@@ -141,7 +98,7 @@ export function BookingForm() {
     }
   }
 
-  const problems: Partial<Record<Field, string>> = {};
+  const problems: Partial<Record<Name, string>> = {};
   if (!values.date) problems.date = 'Choose a date.';
   else if (dateError) problems.date = dateError;
   if (!time) problems.time = 'Choose a time.';
@@ -152,10 +109,8 @@ export function BookingForm() {
   // Date problems show at once; the rest wait until the form is submitted.
   const errors: typeof problems = submitted ? problems : { date: dateError };
 
-  const set = (event: { target: { name: string; value: string } }) => {
-    const { name, value } = event.target;
+  const set = (name: Name) => (value: string) =>
     setValues(v => ({ ...v, [name]: value }));
-  };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -201,91 +156,84 @@ export function BookingForm() {
     <form noValidate onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
       <p className="text-sm text-muted sm:col-span-2">
         Demo form: nothing is sent or saved.{' '}
-        <button
-          type="button"
-          className="text-accent underline"
-          onClick={fillSample}
-        >
+        <Button variant="link" onClick={fillSample}>
           Fill with sample details
-        </button>
+        </Button>
       </p>
-      <FormField id="date" label="Date" error={errors.date}>
-        {props => (
-          <input
-            {...props}
-            type="date"
-            required
-            min={now?.today}
-            max={last || undefined}
-            value={values.date}
-            onChange={set}
-          />
-        )}
-      </FormField>
-      <FormField
-        id="time"
+      <Field label="Date" error={errors.date}>
+        <DatePicker
+          name="date"
+          min={now?.today}
+          max={last || undefined}
+          disabled={!now}
+          value={values.date}
+          onChange={set('date')}
+        />
+      </Field>
+      <Field
         label="Time"
         error={errors.time}
-        hint={slots.length ? undefined : 'Choose an open day to see times.'}
+        hint={slots.length ? undefined : 'Pick an open day first.'}
       >
-        {props => (
-          <select {...props} required value={time} onChange={set}>
-            <option value="">Select a time</option>
-            {slots.map(slot => (
-              <option key={slot} value={slot}>
-                {formatTime(slot)}
-              </option>
-            ))}
-          </select>
-        )}
-      </FormField>
-      <FormField
-        id="guests"
+        <Select
+          name="time"
+          required
+          placeholder="Select a time"
+          value={time}
+          onChange={set('time')}
+          options={slots.map(slot => ({
+            value: String(slot),
+            label: formatTime(slot),
+          }))}
+        />
+      </Field>
+      <Field
         label="Guests"
         hint={`For more than ${MAX_PARTY}, call ${restaurant.phone}.`}
         className="sm:col-span-2"
       >
-        {props => (
-          <select {...props} value={values.guests} onChange={set}>
-            {Array.from({ length: MAX_PARTY }, (_, i) => (
-              <option key={i}>{i + 1}</option>
-            ))}
-          </select>
-        )}
-      </FormField>
-      <FormField id="name" label="Name" error={errors.name}>
-        {props => (
-          <input
-            {...props}
-            required
-            autoComplete="off"
-            value={values.name}
-            onChange={set}
-          />
-        )}
-      </FormField>
-      <FormField id="email" label="Email" error={errors.email}>
-        {props => (
-          <input
-            {...props}
-            type="email"
-            required
-            autoComplete="off"
-            value={values.email}
-            onChange={set}
-          />
-        )}
-      </FormField>
-      <FormField id="notes" label="Notes (optional)" className="sm:col-span-2">
-        {props => (
-          <textarea {...props} rows={3} value={values.notes} onChange={set} />
-        )}
-      </FormField>
+        <Select
+          name="guests"
+          value={values.guests}
+          onChange={set('guests')}
+          options={Array.from({ length: MAX_PARTY }, (_, i) => ({
+            value: String(i + 1),
+            label: String(i + 1),
+          }))}
+        />
+      </Field>
+      <Field label="Name" error={errors.name}>
+        <Input
+          name="name"
+          required
+          autoComplete="off"
+          value={values.name}
+          onChange={e => set('name')(e.target.value)}
+        />
+      </Field>
+      <Field label="Email" error={errors.email}>
+        <Input
+          name="email"
+          type="email"
+          required
+          autoComplete="off"
+          value={values.email}
+          onChange={e => set('email')(e.target.value)}
+        />
+      </Field>
+      <Field label="Notes (optional)" className="sm:col-span-2">
+        <Textarea
+          name="notes"
+          rows={3}
+          value={values.notes}
+          onChange={e => set('notes')(e.target.value)}
+        />
+      </Field>
       <div className="sm:col-span-2">
         {/* Disabled until the script runs, so details never end up in a URL. */}
-        <button type="submit" className={buttonClass} disabled={!now}>
+        <Button type="submit" disabled={!now}>
           Request table
-        </button>
+        </Button>
       </div>
     </form>
   );

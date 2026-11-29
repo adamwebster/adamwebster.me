@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '../design-system/components.css';
 
 :root {
   --background: #fafafa;
@@ -36,6 +37,12 @@
   --color-on-accent: var(--on-accent);
   --color-good: var(--good);
   --color-critical: var(--critical);
+}
+
+/* The portfolio pages: tighter corners and roomier cards than the default. */
+.portfolio {
+  --card-radius: 0.5rem;
+  --card-padding: 1.5rem;
 }
 
 body {

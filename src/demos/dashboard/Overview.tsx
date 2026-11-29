@@ -1,5 +1,14 @@
 'use client';
 
+import {
+  Button,
+  Card,
+  EmptyState,
+  ErrorState,
+  Field,
+  Select,
+  Skeleton,
+} from '@/design-system';
 import Link from 'next/link';
 import { useState } from 'react';
 import { LineChart, Sparkline, StackedColumns } from './charts';
@@ -14,14 +23,7 @@ import {
   summarize,
 } from './data';
 import { Scenario, useSimulatedRequest, useStore } from './store';
-import {
-  Avatar,
-  Card,
-  EmptyState,
-  ErrorState,
-  fieldClass,
-  Skeleton,
-} from './ui';
+import { Avatar } from './ui';
 
 const RANGES = [3, 6, 12] as const;
 
@@ -43,12 +45,12 @@ function Stat({
 }) {
   const good = change.direction > 0 === goodWhenUp;
   return (
-    <Card>
+    <Card as="section" className="rise flex flex-col">
       <h2 className="text-sm text-muted">{label}</h2>
       <p className="mt-1 text-3xl font-semibold tracking-tight">{value}</p>
-      <p className="mt-2 text-sm text-muted">
+      <p className="mt-2 text-sm">
         {change.direction === 0 ? (
-          'No change'
+          <span className="text-muted">No change</span>
         ) : (
           <span
             className={`inline-block rounded-full px-2 py-0.5 font-medium ${
@@ -61,9 +63,9 @@ function Stat({
             </span>
             {change.text}
           </span>
-        )}{' '}
-        {against}
+        )}
       </p>
+      <p className="mt-1 mb-auto text-xs text-muted">{against}</p>
       <Sparkline values={trend} />
     </Card>
   );
@@ -80,8 +82,12 @@ function change(now: number, before: number, format: (n: number) => string) {
 function PlanRevenue({ rows }: { rows: ReturnType<typeof revenueByPlan> }) {
   const total = rows.reduce((sum, row) => sum + row.mrr, 0) || 1;
   return (
-    <Card title="Revenue by plan this month" className="sm:col-span-2">
-      <ul className="space-y-5">
+    <Card
+      as="section"
+      title="Revenue by plan this month"
+      className="rise flex flex-col sm:col-span-2"
+    >
+      <ul className="mb-4 flex flex-1 flex-col justify-evenly gap-5">
         {rows.map((row, i) => (
           <li key={row.plan}>
             <div className="flex justify-between gap-3 text-sm">
@@ -113,6 +119,12 @@ function PlanRevenue({ rows }: { rows: ReturnType<typeof revenueByPlan> }) {
           </li>
         ))}
       </ul>
+      <p className="mt-auto flex justify-between gap-3 border-t border-border pt-4 text-sm">
+        <span className="text-muted">All plans</span>
+        <span className="font-semibold tabular-nums">
+          {money(rows.reduce((sum, row) => sum + row.mrr, 0))}
+        </span>
+      </p>
     </Card>
   );
 }
@@ -122,7 +134,7 @@ function RecentSignups({ customers }: { customers: Customer[] }) {
     .sort((a, b) => b.joined - a.joined || b.id - a.id)
     .slice(0, 5);
   return (
-    <Card title="Newest signups" className="sm:col-span-2">
+    <Card as="section" title="Newest signups" className="rise sm:col-span-2">
       <ul className="divide-y divide-border">
         {recent.map(c => (
           <li key={c.id} className="flex items-center gap-3 py-2">
@@ -172,27 +184,23 @@ export function Overview() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Overview</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Overview</h1>
           <p className="text-sm text-muted">
             Through {monthLabel(CURRENT_MONTH, 'long')}
           </p>
         </div>
-        <label className="text-sm">
-          <span className="mb-1 block text-muted">Date range</span>
-          <select
-            className={fieldClass}
-            value={range}
-            onChange={e =>
-              setRange(Number(e.target.value) as (typeof RANGES)[number])
+        <Field label="Date range" quiet>
+          <Select
+            options={RANGES.map(r => ({
+              value: String(r),
+              label: `Last ${r} months`,
+            }))}
+            value={String(range)}
+            onChange={value =>
+              setRange(Number(value) as (typeof RANGES)[number])
             }
-          >
-            {RANGES.map(r => (
-              <option key={r} value={r}>
-                Last {r} months
-              </option>
-            ))}
-          </select>
-        </label>
+          />
+        </Field>
       </div>
 
       <p className="sr-only" role="status">
@@ -212,7 +220,17 @@ export function Overview() {
             <Skeleton className="h-80 sm:col-span-2" />
           </div>
         ) : shownScenario === 'error' ? (
-          <ErrorState onRetry={() => setScenario('sample')} />
+          <ErrorState
+            title="We couldn’t load this data"
+            action={
+              <Button variant="secondary" onClick={() => setScenario('sample')}>
+                Try again
+              </Button>
+            }
+          >
+            This is a simulated error. In a real product, check your connection
+            and try again.
+          </ErrorState>
         ) : customers.length === 0 ? (
           <EmptyState title="No customers yet">
             Charts appear once you have your first customer.{' '}
@@ -258,7 +276,11 @@ export function Overview() {
               against={against}
               trend={churnTrend}
             />
-            <Card title="Recurring revenue (USD)" className="sm:col-span-2">
+            <Card
+              as="section"
+              title="Recurring revenue (USD)"
+              className="rise sm:col-span-2"
+            >
               <LineChart
                 label="Monthly recurring revenue"
                 labels={labels}
@@ -266,7 +288,11 @@ export function Overview() {
                 format={money}
               />
             </Card>
-            <Card title="New customers by plan" className="sm:col-span-2">
+            <Card
+              as="section"
+              title="New customers by plan"
+              className="rise sm:col-span-2"
+            >
               <StackedColumns
                 label="New customers by plan"
                 labels={labels}

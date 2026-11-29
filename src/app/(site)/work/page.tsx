@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Card } from '@/design-system';
 import { projects } from '@/lib/projects';
 
 export const metadata: Metadata = {
@@ -14,10 +15,7 @@ export default function WorkPage() {
       <h1 className="text-3xl font-bold tracking-tight">Work</h1>
       <ul className="mt-8 grid gap-6 sm:grid-cols-2">
         {projects.map(({ title, category, summary, tools, image, href }) => (
-          <li
-            key={title}
-            className="overflow-hidden rounded-lg border border-border bg-surface"
-          >
+          <Card as="li" key={title} flush className="overflow-hidden">
             <Image
               src={image.src}
               alt={image.alt}
@@ -39,7 +37,7 @@ export default function WorkPage() {
                 </Link>
               )}
             </div>
-          </li>
+          </Card>
         ))}
       </ul>
     </section>

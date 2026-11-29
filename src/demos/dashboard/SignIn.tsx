@@ -1,8 +1,9 @@
 'use client';
 
+import { Button, Card, Field, Input } from '@/design-system';
 import { useEffect, useRef, useState } from 'react';
 import { setSignedIn } from './session';
-import { fieldClass, Mark, primaryButtonClass } from './ui';
+import { Mark } from './ui';
 
 export function SignIn() {
   const [busy, setBusy] = useState(false);
@@ -11,7 +12,10 @@ export function SignIn() {
 
   return (
     <main id="main" className="flex flex-1 items-center justify-center p-4">
-      <div className="card rise grid w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-2">
+      <Card
+        flush
+        className="rise grid w-full max-w-3xl overflow-hidden rounded-2xl md:grid-cols-2"
+      >
         <div className="hero-panel hidden flex-col justify-between gap-8 p-8 md:flex">
           <p className="flex items-center gap-2 text-lg font-bold">
             <Mark />
@@ -47,35 +51,27 @@ export function SignIn() {
             </p>
           </div>
           {/* Read-only on purpose, so nobody types real credentials here. */}
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Email</span>
-            <input
-              className={fieldClass}
+          <Field label="Email">
+            <Input
               type="email"
               value="demo@example.com"
               autoComplete="off"
               readOnly
             />
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Password</span>
-            <input
-              className={fieldClass}
+          </Field>
+          <Field label="Password">
+            <Input
               type="password"
               value="sample-only"
               autoComplete="off"
               readOnly
             />
-          </label>
-          <button
-            type="submit"
-            className={`w-full ${primaryButtonClass}`}
-            disabled={busy}
-          >
+          </Field>
+          <Button block type="submit" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign in'}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
     </main>
   );
 }

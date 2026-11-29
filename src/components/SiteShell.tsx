@@ -3,7 +3,7 @@ import { Header } from './Header';
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="portfolio flex flex-1 flex-col">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-surface focus:px-4 focus:py-2"
@@ -15,6 +15,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

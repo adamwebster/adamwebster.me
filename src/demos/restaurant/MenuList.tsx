@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Checkbox } from '@/design-system';
 import { Dish, MENU } from './menu';
 
 const FILTERS = [
@@ -42,24 +43,19 @@ export function MenuList() {
           Show only (V is vegetarian, GF is gluten-free)
         </legend>
         {FILTERS.map(f => (
-          <label
+          <Checkbox
             key={f.key}
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-5 py-2 transition has-checked:border-accent has-checked:text-accent"
-          >
-            <input
-              type="checkbox"
-              className="size-4 accent-(--accent)"
-              checked={active.includes(f.key)}
-              onChange={e =>
-                setActive(list =>
-                  e.target.checked
-                    ? [...list, f.key]
-                    : list.filter(key => key !== f.key),
-                )
-              }
-            />
-            {f.label}
-          </label>
+            appearance="chip"
+            label={f.label}
+            checked={active.includes(f.key)}
+            onChange={e =>
+              setActive(list =>
+                e.target.checked
+                  ? [...list, f.key]
+                  : list.filter(key => key !== f.key),
+              )
+            }
+          />
         ))}
       </fieldset>
       <p role="status" className="mt-3 text-center text-sm text-muted">

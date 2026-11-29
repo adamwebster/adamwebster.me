@@ -1,10 +1,16 @@
 'use client';
 
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  Field,
+  Input,
+  Select,
+} from '@/design-system';
 import { useState } from 'react';
 import { Customer, money, monthLabel, Plan, PLAN_PRICE, PLANS } from './data';
-import { Dialog } from './Dialog';
 import { useStore } from './store';
-import { buttonClass, fieldClass, primaryButtonClass } from './ui';
 
 export function CustomerDetail({
   customer,
@@ -41,45 +47,31 @@ export function CustomerDetail({
             <p className="w-full text-sm" role="alert">
               Cancel the subscription for {customer.company}?
             </p>
-            <button
-              type="button"
-              className={buttonClass}
-              onClick={() => setConfirming(false)}
-            >
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
               Keep subscription
-            </button>
-            <button
-              type="button"
-              className={primaryButtonClass}
+            </Button>
+            <Button
               onClick={() => {
                 cancel(customer.id);
                 setConfirming(false);
               }}
             >
               Yes, cancel it
-            </button>
+            </Button>
           </>
         ) : customer.status === 'Cancelled' ? (
-          <button type="button" className={buttonClass} onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             Done
-          </button>
+          </Button>
         ) : (
           <>
-            <button
-              type="button"
-              className={buttonClass}
-              onClick={() => setConfirming(true)}
-            >
+            <Button variant="secondary" onClick={() => setConfirming(true)}>
               Cancel subscription
-            </button>
+            </Button>
             {customer.status === 'Trial' && (
-              <button
-                type="button"
-                className={primaryButtonClass}
-                onClick={() => convertTrial(customer.id)}
-              >
+              <Button onClick={() => convertTrial(customer.id)}>
                 Convert to paid
-              </button>
+              </Button>
             )}
           </>
         )}
@@ -133,24 +125,15 @@ export function AddCustomer({
   };
 
   const field = (name: 'company' | 'email', label: string) => (
-    <label className="block text-sm">
-      <span className="mb-1 block font-medium">{label}</span>
-      <input
+    <Field label={label} error={errors[name]}>
+      <Input
         name={name}
         type="text"
         inputMode={name === 'email' ? 'email' : undefined}
         autoComplete="off"
         data-autofocus={name === 'company' || undefined}
-        className={fieldClass}
-        aria-invalid={Boolean(errors[name])}
-        aria-describedby={errors[name] ? `${name}-error` : undefined}
       />
-      {errors[name] && (
-        <span id={`${name}-error`} className="mt-1 block text-critical">
-          {errors[name]}
-        </span>
-      )}
-    </label>
+    </Field>
   );
 
   return (
@@ -158,30 +141,25 @@ export function AddCustomer({
       <form onSubmit={submit} noValidate className="space-y-4">
         {field('company', 'Company name')}
         {field('email', 'Billing email')}
-        <label className="block text-sm">
-          <span className="mb-1 block font-medium">Plan</span>
-          <select name="plan" className={fieldClass} defaultValue="Team">
-            {PLANS.map(plan => (
-              <option key={plan} value={plan}>
-                {plan} ({money(PLAN_PRICE[plan])} a month)
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="trial" />
-          Start with a free trial
-        </label>
+        <Field label="Plan">
+          <Select
+            name="plan"
+            defaultValue="Team"
+            options={PLANS.map(plan => ({
+              value: plan,
+              label: `${plan} (${money(PLAN_PRICE[plan])} a month)`,
+            }))}
+          />
+        </Field>
+        <Checkbox name="trial" label="Start with a free trial" />
         <p className="text-sm text-muted">
           Demo only: nothing you type is sent or saved.
         </p>
         <div className="flex justify-end gap-3">
-          <button type="button" className={buttonClass} onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             Cancel
-          </button>
-          <button type="submit" className={primaryButtonClass}>
-            Add customer
-          </button>
+          </Button>
+          <Button type="submit">Add customer</Button>
         </div>
       </form>
     </Dialog>

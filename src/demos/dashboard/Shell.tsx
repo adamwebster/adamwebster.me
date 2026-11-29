@@ -1,11 +1,12 @@
 'use client';
 
+import { Button, Field, Nav, Select } from '@/design-system';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { setSignedIn, useSignedIn } from './session';
 import { SignIn } from './SignIn';
 import { Scenario, StoreProvider, useStore } from './store';
-import { buttonClass, fieldClass, Mark } from './ui';
+import { Mark } from './ui';
 
 const NAV = [
   {
@@ -29,78 +30,81 @@ const SCENARIOS: { value: Scenario; label: string }[] = [
 function ScenarioPicker() {
   const { scenario, setScenario } = useStore();
   return (
-    <label className="text-sm">
-      <span className="mb-1 block text-muted">Preview a state</span>
-      <select
-        className={fieldClass}
+    <Field label="Preview a state" quiet>
+      <Select
+        options={SCENARIOS}
         value={scenario}
-        onChange={e => setScenario(e.target.value as Scenario)}
-      >
-        {SCENARIOS.map(s => (
-          <option key={s.value} value={s.value}>
-            {s.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        onChange={value => setScenario(value as Scenario)}
+      />
+    </Field>
+  );
+}
+
+function DemoNotice({ className = '' }: { className?: string }) {
+  return (
+    <p
+      className={`border-b border-border px-4 py-2 text-center text-sm text-muted ${className}`}
+    >
+      Demo project with invented data.{' '}
+      <Link href="/work/saas-dashboard/" className="text-accent underline">
+        About this demo
+      </Link>
+    </p>
+  );
+}
+
+function NavIcon({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={path} />
+    </svg>
   );
 }
 
 function App({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const trimmed = (path: string) => path.replace(/\/$/, '');
-
   return (
     <div className="flex flex-1 flex-col md:flex-row">
+      {/* Above everything on a phone; beside the sidebar on wider screens. */}
+      <DemoNotice className="md:hidden" />
       <aside className="flex flex-wrap items-center gap-4 border-b border-border bg-surface p-4 md:sticky md:top-0 md:h-screen md:w-56 md:flex-col md:flex-nowrap md:items-stretch md:border-b-0 md:border-r">
         <p className="mr-auto flex items-center gap-2 text-lg font-bold md:mr-0 md:px-1">
           <Mark />
           Acme Metrics
         </p>
-        <nav aria-label="Dashboard" className="flex gap-1 md:flex-col">
-          {NAV.map(item => {
-            const active = trimmed(pathname) === trimmed(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-accent text-on-accent shadow-sm'
-                    : 'text-muted hover:bg-accent/10 hover:text-foreground'
-                }`}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <path d={item.icon} />
-                </svg>
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="flex w-full items-end justify-between gap-3 md:mt-auto md:flex-col md:items-stretch">
+        <Nav
+          label="Dashboard"
+          variant="pill"
+          vertical
+          linkAs={Link}
+          current={pathname}
+          items={NAV.map(item => ({
+            href: item.href,
+            label: item.label,
+            icon: <NavIcon path={item.icon} />,
+          }))}
+        />
+        <div className="flex w-full items-end justify-between gap-3 md:mt-auto md:flex-col md:items-stretch md:border-t md:border-border md:pt-4">
           <ScenarioPicker />
-          <button
-            type="button"
-            className={buttonClass}
-            onClick={() => setSignedIn(false)}
-          >
+          <Button variant="secondary" onClick={() => setSignedIn(false)}>
             Sign out
-          </button>
+          </Button>
         </div>
       </aside>
-      <main id="main" className="min-w-0 flex-1 p-4 sm:p-8">
-        {children}
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <DemoNotice className="hidden md:block" />
+        <main id="main" className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-8">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
@@ -110,19 +114,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="dashboard flex flex-1 flex-col bg-background text-foreground">
-      <p className="border-b border-border px-4 py-2 text-center text-sm text-muted">
-        Demo project with invented data.{' '}
-        <Link href="/work/saas-dashboard/" className="text-accent underline">
-          About this demo
-        </Link>
-      </p>
       <StoreProvider>
-        {signedIn === null ? (
-          <p className="p-8 text-center text-muted">Loading…</p>
-        ) : signedIn ? (
+        {signedIn ? (
           <App>{children}</App>
         ) : (
-          <SignIn />
+          <>
+            <DemoNotice />
+            {signedIn === null ? (
+              <p className="p-8 text-center text-muted">Loading…</p>
+            ) : (
+              <SignIn />
+            )}
+          </>
         )}
       </StoreProvider>
     </div>
