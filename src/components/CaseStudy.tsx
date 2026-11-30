@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { buttonStyles } from '@/design-system';
 
 export interface CaseStudySection {
   title: string;
@@ -19,10 +20,7 @@ export function CaseStudy({
     <article className="max-w-2xl py-16">
       <p className="text-sm text-accent">Concept project, not client work</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">{title}</h1>
-      <Link
-        href={demoHref}
-        className="mt-6 inline-block rounded-md bg-foreground px-5 py-3 font-medium text-background hover:opacity-85"
-      >
+      <Link href={demoHref} className={buttonStyles({ className: 'mt-6' })}>
         Open the live demo
       </Link>
       {sections.map(section => (

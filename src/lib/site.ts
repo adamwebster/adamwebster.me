@@ -1,27 +1,62 @@
 export const site = {
   name: 'Adam Webster',
   url: 'https://adamwebster.me',
-  role: 'UI Designer and Front-end Developer',
-  tagline: 'I design interfaces and build the systems behind them.',
+  role: 'Front-end Developer',
+  tagline: 'I build components, and the systems that hold them together.',
   description:
-    'UI designer and front-end developer building responsive, accessible websites and React interfaces.',
+    'Front-end developer building accessible React components and token-based design systems.',
   github: 'https://github.com/adamwebster',
 };
 
-export const services = [
+export interface Service {
+  title: string;
+  summary: string;
+  includes: string[];
+  /** Work that shows the service. */
+  proof: { href: string; label: string };
+}
+
+/** The first service is the main one and is shown largest. */
+export const services: Service[] = [
+  {
+    title: 'Component libraries and design systems',
+    summary:
+      'A shared set of React components that your team can theme, reuse and trust, so every screen stops being built from scratch.',
+    includes: [
+      'Custom components, shaped around your product',
+      'Theming with CSS tokens',
+      'A documentation page for each component',
+      'Keyboard support and screen reader labels built in',
+    ],
+    proof: { href: '/design-system/', label: 'Explore my design system' },
+  },
   {
     title: 'Front-end development',
     summary:
-      'React, JavaScript, HTML, CSS and WordPress, built as reusable components with performance and accessibility considered from the start.',
+      'Responsive interfaces in React, Next.js and TypeScript, with HTML, CSS and WordPress where they fit.',
+    includes: ['Dashboards and web apps', 'Marketing and business sites'],
+    proof: { href: '/work/saas-dashboard/', label: 'See a dashboard' },
   },
   {
-    title: 'Web design',
+    title: 'Accessibility and polish',
     summary:
-      'Responsive, accessible design in Figma, from wireframes to full mockups. I also build the front end, so the design is what ships.',
+      'Improving an interface you already have: how it works from the keyboard, how it reads, and how it holds up on small screens.',
+    includes: ['Keyboard and focus fixes', 'Loading, empty and error states'],
+    proof: { href: '/work/restaurant-website/', label: 'See a website' },
+  },
+];
+
+export const principles = [
+  {
+    title: 'Accessible from the start',
+    body: 'Keyboard, focus and reduced motion are part of the build, not a later pass.',
   },
   {
-    title: 'Logo design and branding',
-    summary:
-      'Logos, business cards and marketing materials designed as a connected set, drawn as vector art in Adobe Illustrator and Affinity Designer.',
+    title: 'Built to be reused',
+    body: 'Components take their look from tokens, so one set can serve many designs.',
+  },
+  {
+    title: 'Written down',
+    body: 'How a component works and what it accepts is documented for whoever comes next.',
   },
 ];

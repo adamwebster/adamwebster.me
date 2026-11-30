@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/',
     '/work/',
+    '/playground/',
     '/work/saas-dashboard/',
     '/work/restaurant-website/',
     '/demos/dashboard/',

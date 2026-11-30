@@ -39,10 +39,115 @@
   --color-critical: var(--critical);
 }
 
-/* The portfolio pages: tighter corners and roomier cards than the default. */
+/* The portfolio pages: roomy cards and larger buttons. */
 .portfolio {
-  --card-radius: 0.5rem;
+  --card-radius: 0.75rem;
   --card-padding: 1.5rem;
+  --button-padding-x: 1.5rem;
+  --button-padding-y: 0.75rem;
+  --button-font-size: 1rem;
+  --button-line-height: 1.5rem;
+}
+
+.portfolio .eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* A faint wash of the accent behind the opening of the home page. */
+.portfolio .hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  /* Sized to fade out before it reaches any edge. */
+  background: radial-gradient(
+    ellipse 45% 50% at 50% 45%,
+    color-mix(in oklab, var(--accent) 16%, transparent),
+    transparent
+  );
+}
+
+/* The playground page: an accent colour for each swatch. */
+.portfolio {
+  --ember: #b3321b;
+  --ocean: #1c5cab;
+  --moss: #2f6b2f;
+  --grape: #6b3fa0;
+}
+
+.portfolio .play-ember {
+  --accent: var(--ember);
+}
+
+.portfolio .play-ocean {
+  --accent: var(--ocean);
+}
+
+.portfolio .play-moss {
+  --accent: var(--moss);
+}
+
+.portfolio .play-grape {
+  --accent: var(--grape);
+}
+
+.portfolio .playground-stage {
+  --card-padding: 1.5rem;
+  --card-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+}
+
+.portfolio .playground-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.portfolio .playground-choice {
+  --button-padding-x: 1rem;
+  --button-padding-y: 0.375rem;
+  --button-font-size: 0.875rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .portfolio {
+    --ember: #ff7a59;
+    --ocean: #6da7ec;
+    --moss: #6fc276;
+    --grape: #bd93f0;
+  }
+}
+
+.portfolio .lift {
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.portfolio .lift:hover {
+  --card-border: var(--accent);
+  --card-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.35);
+}
+
+/* Movement is decoration only, and is left out for anyone who asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio .enter {
+    animation: portfolio-enter 0.6s ease-out both;
+  }
+
+  .portfolio .lift {
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+}
+
+@keyframes portfolio-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 
 body {

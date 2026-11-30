@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: site.name,
-    images: ['/profile.jpg'],
+    images: [{ url: '/share.png', width: 1200, height: 630 }],
   },
 };
 

@@ -6,7 +6,7 @@ import { projects } from '@/lib/projects';
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: 'Selected front-end and design work.',
+  description: 'Selected front-end and component work.',
 };
 
 export default function WorkPage() {
@@ -21,7 +21,7 @@ export default function WorkPage() {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              className="aspect-square w-full object-cover"
+              className="aspect-4/3 w-full object-cover"
             />
             <div className="p-6">
               <p className="text-sm text-accent">{category}</p>

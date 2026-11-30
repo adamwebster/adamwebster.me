@@ -10,6 +10,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Design system',
+    category: 'Component library',
+    summary:
+      'Custom React components themed with CSS tokens, including a select and date picker built from scratch, with documentation for each one.',
+    tools: ['React', 'TypeScript', 'CSS tokens'],
+    image: {
+      src: '/work/design-system.svg',
+      width: 600,
+      height: 450,
+      alt: 'Illustration of a form, colour tokens and a code symbol',
+    },
+    href: '/design-system/',
+  },
+  {
     title: 'Subscription dashboard',
     category: 'Front-end demo (concept project)',
     summary:
@@ -25,7 +39,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Restaurant website',
-    category: 'Website demo (concept project)',
+    category: 'Front-end demo (concept project)',
     summary:
       'A website for an invented neighbourhood restaurant, with a filterable menu, opening hours and a table booking form.',
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -36,31 +50,5 @@ export const projects: Project[] = [
       alt: 'A softly lit dining room with set tables',
     },
     href: '/work/restaurant-website/',
-  },
-  {
-    title: 'Northern Caravan logo',
-    category: 'Logo design',
-    summary:
-      'A logo for a landscape and wildlife photographer in Ontario, Canada. The circle and arrow form a compass pointing north, and the tree stands for the main subjects of the photography.',
-    tools: ['Affinity Designer'],
-    image: {
-      src: '/work/northern-caravan.jpg',
-      width: 640,
-      height: 638,
-      alt: 'Northern Caravan logo: a compass arrow and a tree inside a circle',
-    },
-  },
-  {
-    title: 'Magic Mouse illustration',
-    category: 'Illustration (personal project)',
-    summary:
-      'A vector rendering of Apple’s Magic Mouse, made to learn the gradient mesh tool.',
-    tools: ['Adobe Illustrator'],
-    image: {
-      src: '/work/magic-mouse.jpg',
-      width: 466,
-      height: 466,
-      alt: 'Vector illustration of an Apple Magic Mouse',
-    },
   },
 ];

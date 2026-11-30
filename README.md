@@ -23,7 +23,7 @@ The site runs at `http://localhost:3000`.
 
 ## Content
 
-- Site name, description and services: `src/lib/site.ts`
+- Site name, role and description: `src/lib/site.ts`
 - Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`
 
 ## Design system

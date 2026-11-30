@@ -17,6 +17,11 @@ design system.
 - Document every component, with how it works and its props, at
   `/design-system/`.
 
+## Focus of the portfolio
+
+Front-end development and building components. Logo and web design are no
+longer offered, so don't present them as services.
+
 ## Where it stands
 
 - Components are in `src/design-system/`, and the portfolio pages and both
@@ -27,8 +32,7 @@ design system.
 
 ## Left to do
 
-- Polish the portfolio pages. Its theme only changes card shape and link
-  spacing, so it looks close to the default.
+- Polish the Work and case study pages to match the new home page.
 - Further demo polish, if wanted. A bolder redesign has not been tried.
 - Test the custom controls with a screen reader, in Safari and Firefox, and on
   a real phone.

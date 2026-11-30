@@ -14,7 +14,11 @@ export function Header() {
         <Nav
           label="Main"
           linkAs={Link}
-          items={[{ href: '/work/', label: 'Work' }]}
+          items={[
+            { href: '/work/', label: 'Work' },
+            { href: '/playground/', label: 'Playground' },
+            { href: '/design-system/', label: 'Components' },
+          ]}
         />
       </div>
     </header>
