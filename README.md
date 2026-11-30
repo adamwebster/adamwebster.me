@@ -60,8 +60,3 @@ Shared components themed by CSS tokens are in `src/design-system/`; its
 The build is a folder of static files (`out/`), so any web server or static
 host can serve it. If a demo later needs server code, remove `output: 'export'`
 from `next.config.ts` and choose a host that runs Node.
-
-## Earlier versions
-
-The Gatsby site is on `master`. An unfinished Vite rewrite is on
-`feature/convert-to-vite`. Both include the older articles and portfolio entries.

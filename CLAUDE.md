@@ -2,7 +2,7 @@
 
 # Project notes
 
-Notes for carrying on work on `feature/next-site`. Written 2026-11-29. See
+Notes for carrying on work on this site. Written 2026-11-29. See
 `README.md` for scripts and layout, and `src/design-system/README.md` for the
 design system.
 
