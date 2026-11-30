@@ -10,6 +10,9 @@
 #   DEPLOY_HOST=user@example.com
 #   DEPLOY_DIR=/path/to/the/folder/the/web/server/serves
 #
+# On Windows this runs inside WSL. If Node is only installed in Windows, the
+# build and git use the Windows programs, so nothing is installed twice.
+#
 # Beside that folder the script keeps <folder>-next while uploading, and
 # <folder>-previous for rolling back.
 set -euo pipefail
@@ -34,7 +37,8 @@ case "${1:-}" in
   *) fail "unknown option '$1'. Use --dry-run or --rollback." ;;
 esac
 
-[[ -f .env.deploy ]] && source .env.deploy
+# The file may have Windows line endings.
+[[ -f .env.deploy ]] && source <(tr -d '\r' <.env.deploy)
 host=${DEPLOY_HOST:-}
 dir=${DEPLOY_DIR:-}
 dir=${dir%/}
@@ -43,6 +47,17 @@ dir=${dir%/}
 # Folders are renamed on the server, so only a plain, deep path is accepted.
 [[ $dir =~ ^(/[A-Za-z0-9._-]+){2,}$ && $dir != *..* ]] ||
   fail "DEPLOY_DIR must be a full path such as /var/www/site, not '$dir'."
+
+# Packages installed by Windows only work with the Windows Node, and the
+# Windows git understands the line endings in a Windows checkout.
+if ! command -v node >/dev/null && command -v cmd.exe >/dev/null; then
+  # Given no input, so that they cannot swallow an answer meant for a question.
+  run_npm() { cmd.exe /c npm "$@" </dev/null; }
+  run_git() { git.exe "$@" </dev/null; }
+else
+  run_npm() { npm "$@"; }
+  run_git() { git "$@"; }
+fi
 
 # One connection is shared, so a password is only asked for once.
 sockets=$(mktemp -d /tmp/deploy.XXXXXX)
@@ -74,22 +89,22 @@ fi
 
 # Publishing something other than the committed master is allowed, but asked.
 if [[ $mode == deploy ]]; then
-  branch=$(git branch --show-current)
+  branch=$(run_git branch --show-current)
   [[ $branch == master ]] ||
     confirm "You are on '$branch', not master. Deploy it anyway?"
-  [[ -z $(git status --porcelain) ]] ||
+  [[ -z $(run_git status --porcelain) ]] ||
     confirm "There are uncommitted changes. Deploy them anyway?"
-  if git fetch --quiet origin master 2>/dev/null; then
-    behind=$(git rev-list --count HEAD..origin/master)
+  if run_git fetch --quiet origin master 2>/dev/null; then
+    behind=$(run_git rev-list --count HEAD..origin/master | tr -d '\r')
     [[ $behind == 0 ]] ||
       confirm "origin/master has $behind commits you don't. Deploy anyway?"
   fi
 fi
 
-npm run lint
-npm run typecheck
+run_npm run lint
+run_npm run typecheck
 rm -rf out
-npm run build
+run_npm run build
 [[ -s out/index.html && -s out/404.html ]] || fail "the build in out/ is incomplete."
 
 if [[ $mode == dry-run ]]; then
@@ -99,7 +114,7 @@ if [[ $mode == dry-run ]]; then
 fi
 
 confirm "Publish this build to $host?"
-rsync -az --delete -e "ssh ${ssh_options[*]}" out/ "$host:$dir-next/"
+rsync -az --delete --chmod=D755,F644 -e "ssh ${ssh_options[*]}" out/ "$host:$dir-next/"
 
 on_server <<'REMOTE'
 set -eu

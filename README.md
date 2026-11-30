@@ -94,3 +94,16 @@ Then, from an up-to-date `master`:
 The upload goes to `<folder>-next` and is swapped in once complete. The version
 it replaces is kept as `<folder>-previous`. The script needs `bash`, `ssh` and
 `rsync`, and asks before changing anything on the server.
+
+### On Windows
+
+The script runs inside WSL, which needs `ssh` and `rsync`. If your default WSL
+system has no `bash`, such as the one Docker installs, name another in
+`.env.deploy`:
+
+```shell
+DEPLOY_WSL=Ubuntu-22.04
+```
+
+Node does not have to be installed in WSL: the Windows one builds the site. SSH
+keys are read from WSL, so without one there you are asked for your password.
