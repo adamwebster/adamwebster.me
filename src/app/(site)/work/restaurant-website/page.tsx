@@ -33,7 +33,7 @@ const sections = [
   },
   {
     title: 'How it is built',
-    body: 'Next.js, React, TypeScript and Tailwind CSS, exported as static pages. The restaurant, its menu and its address are invented. The photographs are free stock images and the map is drawn for the demo. The booking form is not connected to anything: a real site would send requests to a booking service or by email.',
+    body: 'Next.js, React, TypeScript and Tailwind CSS, with controls from my own design system, exported as static pages. The restaurant, its menu and its address are invented. The photographs are free stock images and the map is drawn for the demo. The booking form is not connected to anything: a real site would send requests to a booking service or by email.',
   },
   {
     title: 'Photographs',
@@ -50,8 +50,9 @@ const sections = [
 export default function RestaurantCaseStudy() {
   return (
     <CaseStudy
-      title="Restaurant website"
-      demoHref="/demos/restaurant/"
+      href="/work/restaurant-website/"
+      note="Concept project, not client work"
+      action={{ href: '/demos/restaurant/', label: 'Open the live demo' }}
       sections={sections}
     />
   );

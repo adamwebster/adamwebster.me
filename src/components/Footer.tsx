@@ -1,4 +1,5 @@
-import { site } from '@/lib/site';
+import Link from 'next/link';
+import { showContact, site } from '@/lib/site';
 
 export function Footer() {
   return (
@@ -7,9 +8,16 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <a href={site.github} className="hover:text-foreground">
-          GitHub
-        </a>
+        <div className="flex gap-6">
+          {showContact && (
+            <Link href="/#contact" className="hover:text-foreground">
+              Contact
+            </Link>
+          )}
+          <a href={site.github} className="hover:text-foreground">
+            GitHub
+          </a>
+        </div>
       </div>
     </footer>
   );

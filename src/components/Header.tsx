@@ -9,7 +9,8 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-3 font-semibold">
           <Logo className="h-7 w-7 text-accent" />
-          {site.name}
+          {/* On a phone the links need the room, so only the mark shows. */}
+          <span className="sr-only sm:not-sr-only">{site.name}</span>
         </Link>
         <Nav
           label="Main"

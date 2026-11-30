@@ -33,15 +33,16 @@ const sections = [
   },
   {
     title: 'How it is built',
-    body: 'Next.js, React, TypeScript and Tailwind CSS. The charts are hand-built SVG. All data is invented and held in the browser: there is no server, real sign-in or saved information, and reloading the page resets it.',
+    body: 'Next.js, React, TypeScript and Tailwind CSS, with controls from my own design system. The charts are hand-built SVG. All data is invented and held in the browser: there is no server, real sign-in or saved information, and reloading the page resets it.',
   },
 ];
 
 export default function DashboardCaseStudy() {
   return (
     <CaseStudy
-      title="Subscription dashboard"
-      demoHref="/demos/dashboard/"
+      href="/work/saas-dashboard/"
+      note="Concept project, not client work"
+      action={{ href: '/demos/dashboard/', label: 'Open the live demo' }}
       sections={sections}
     />
   );

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/work/',
     '/playground/',
+    '/work/design-system/',
     '/work/saas-dashboard/',
     '/work/restaurant-website/',
     '/demos/dashboard/',

@@ -32,7 +32,9 @@ longer offered, so don't present them as services.
 
 ## Left to do
 
-- Polish the Work and case study pages to match the new home page.
+- After launch, send a message from the live contact form and confirm it
+  arrives. It worked in development once marked as not spam in Formspree. The
+  email address must not appear on the site.
 - Further demo polish, if wanted. A bolder redesign has not been tried.
 - Test the custom controls with a screen reader, in Safari and Firefox, and on
   a real phone.

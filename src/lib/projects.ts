@@ -21,7 +21,7 @@ export const projects: Project[] = [
       height: 450,
       alt: 'Illustration of a form, colour tokens and a code symbol',
     },
-    href: '/design-system/',
+    href: '/work/design-system/',
   },
   {
     title: 'Subscription dashboard',

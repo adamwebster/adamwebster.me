@@ -26,6 +26,19 @@ The site runs at `http://localhost:3000`.
 - Site name, role and description: `src/lib/site.ts`
 - Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`
 
+## Contact form
+
+The form on the home page sends messages through a form service, so no email
+address appears on the site. To turn it on:
+
+1. Create a form with a service such as Formspree.
+2. Put its address in `contactEndpoint` in `src/lib/site.ts`.
+3. Build, then send a test message from the live site.
+
+While `contactEndpoint` is empty, the form shows only in `npm run dev` and is
+left out of the built site. The hidden `_gotcha` field is Formspree's spam trap;
+check the equivalent if you use another service.
+
 ## Design system
 
 Shared components themed by CSS tokens are in `src/design-system/`; its

@@ -6,7 +6,15 @@ export const site = {
   description:
     'Front-end developer building accessible React components and token-based design systems.',
   github: 'https://github.com/adamwebster',
+  /**
+   * Where the contact form sends messages, such as a Formspree address. It is
+   * public. While it is empty, the form only shows in development.
+   */
+  contactEndpoint: 'https://formspree.io/f/mgepdlqn',
 };
+
+export const showContact =
+  Boolean(site.contactEndpoint) || process.env.NODE_ENV === 'development';
 
 export interface Service {
   title: string;

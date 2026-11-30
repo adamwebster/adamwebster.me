@@ -1,10 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { ContactForm } from '@/components/ContactForm';
 import { Logo } from '@/components/Logo';
+import { ProjectCard } from '@/components/ProjectCard';
 import { SectionHeading } from '@/components/SectionHeading';
-import { buttonStyles, Card } from '@/design-system';
-import { Project, projects } from '@/lib/projects';
-import { principles, Service, services, site } from '@/lib/site';
+import { buttonStyles } from '@/design-system';
+import { projects } from '@/lib/projects';
+import { principles, Service, services, showContact, site } from '@/lib/site';
 
 function ProofLink({ proof }: { proof: Service['proof'] }) {
   return (
@@ -30,43 +31,6 @@ function Includes({ items }: { items: string[] }) {
   );
 }
 
-function FeaturedProject({ project }: { project: Project }) {
-  const { title, category, summary, tools, image, href } = project;
-  return (
-    <Card as="li" flush className="lift group relative flex flex-col">
-      <div className="overflow-hidden rounded-t-(--card-radius) border-b border-border">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          className="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
-        />
-      </div>
-      <div className="flex grow flex-col p-6">
-        <p className="text-sm text-accent">{category}</p>
-        <h3 className="mt-1 text-xl font-semibold tracking-tight">
-          {/* The link covers the whole card. */}
-          <Link href={href!} className="after:absolute after:inset-0">
-            {title}
-          </Link>
-        </h3>
-        <p className="mt-2 grow text-muted">{summary}</p>
-        <ul aria-label="Built with" className="mt-5 flex flex-wrap gap-2">
-          {tools.map(tool => (
-            <li
-              key={tool}
-              className="rounded-full border border-border px-3 py-1 text-xs text-muted"
-            >
-              {tool}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Card>
-  );
-}
-
 export default function HomePage() {
   const [lead, ...rest] = services;
 
@@ -85,7 +49,17 @@ export default function HomePage() {
           other people can use them.
         </p>
         <div className="enter mt-9 flex flex-wrap justify-center gap-3">
-          <a href="#services" className={buttonStyles()}>
+          {showContact && (
+            <a href="#contact" className={buttonStyles()}>
+              Get in touch
+            </a>
+          )}
+          <a
+            href="#services"
+            className={buttonStyles({
+              variant: showContact ? 'secondary' : 'primary',
+            })}
+          >
             What I offer
           </a>
           <Link
@@ -153,10 +127,24 @@ export default function HomePage() {
         </SectionHeading>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {projects.map(project => (
-            <FeaturedProject key={project.title} project={project} />
+            <ProjectCard key={project.title} project={project} />
           ))}
         </ul>
       </section>
+      {showContact && (
+        <section
+          aria-labelledby="contact"
+          className="grid gap-10 border-t border-border py-20 md:grid-cols-[1fr_1.5fr]"
+        >
+          <div>
+            <SectionHeading id="contact" eyebrow="Contact" title="Let’s talk" />
+            <p className="mt-4 text-muted">
+              Tell me what you’re building and where you could use a hand.
+            </p>
+          </div>
+          <ContactForm />
+        </section>
+      )}
     </>
   );
 }
