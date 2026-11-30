@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+  <rect width="600" height="450" fill="#1b1b1f"/>
+  <g fill="#2a2a31" stroke="#3a3a43">
+    <rect x="60" y="70" width="290" height="310" rx="18"/>
+    <rect x="372" y="70" width="168" height="144" rx="18"/>
+    <rect x="372" y="236" width="168" height="144" rx="18"/>
+  </g>
+  <rect x="90" y="104" width="110" height="14" rx="7" fill="#f1f1f3"/>
+  <g fill="#1b1b1f" stroke="#4a4a55">
+    <rect x="90" y="144" width="230" height="44" rx="10"/>
+    <rect x="90" y="206" width="230" height="44" rx="10"/>
+  </g>
+  <path d="M288 223l8 8 8-8" fill="none" stroke="#a9a9b3" stroke-width="3"/>
+  <rect x="90" y="274" width="24" height="24" rx="6" fill="#ff7a59"/>
+  <path d="M96 286l5 5 8-10" fill="none" stroke="#121214" stroke-width="3"/>
+  <rect x="128" y="280" width="120" height="12" rx="6" fill="#a9a9b3"/>
+  <rect x="90" y="322" width="230" height="36" rx="10" fill="#ff7a59"/>
+  <g>
+    <circle cx="412" cy="142" r="20" fill="#ff7a59"/>
+    <circle cx="456" cy="142" r="20" fill="#6da7ec"/>
+    <circle cx="500" cy="142" r="20" fill="#4cc38a"/>
+  </g>
+  <text x="456" y="326" fill="#f1f1f3" font-family="ui-monospace, Menlo, monospace" font-size="52" text-anchor="middle">&lt;/&gt;</text>
+</svg>

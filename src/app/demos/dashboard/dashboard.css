@@ -1,0 +1,114 @@
+/* The demo has its own look. Chart colours are a validated, colour-blind
+   safe set, checked separately for the light and dark surfaces. */
+.dashboard {
+  --background: #f9f9f7;
+  --surface: #fcfcfb;
+  --foreground: #0b0b0b;
+  --muted: #52514e;
+  --border: #e1e0d9;
+  --accent: #1c5cab;
+  --on-accent: #ffffff;
+  --good: #006300;
+  --critical: #b42a2a;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --axis-text: #6b6a65;
+  --shadow:
+    0 1px 2px rgb(11 11 11 / 0.05), 0 12px 28px -18px rgb(11 11 11 / 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  .dashboard {
+    --background: #0d0d0d;
+    --surface: #1a1a19;
+    --foreground: #f0efec;
+    --muted: #c3c2b7;
+    --border: #2c2c2a;
+    --accent: #6da7ec;
+    --on-accent: #0b0b0b;
+    --good: #0ca30c;
+    --critical: #e66767;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --axis-text: #98968f;
+    --shadow: 0 12px 28px -18px rgb(0 0 0 / 0.9);
+  }
+}
+
+.dashboard {
+  --heading-tracking: -0.01em;
+  --card-title-size: 0.9375rem;
+  --card-shadow: var(--shadow);
+}
+
+/* A deep blue panel, the same in both colour schemes. */
+.dashboard .hero-panel {
+  background:
+    radial-gradient(70% 60% at 90% 0%, rgb(57 135 229 / 0.55), transparent 70%),
+    linear-gradient(160deg, #15396b, #0a1a33);
+  color: #f2f6fc;
+}
+
+/* Movement is decoration only, and is left out for anyone who asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard .rise {
+    animation: dashboard-rise 0.5s ease-out both;
+  }
+
+  .dashboard .draw {
+    stroke-dasharray: 1;
+    animation: dashboard-draw 1s ease-out both;
+  }
+
+  .dashboard .fade {
+    animation: dashboard-fade 0.8s 0.4s ease-out both;
+  }
+
+  .dashboard .grow-bar {
+    animation: dashboard-grow 0.6s ease-out both;
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  .dashboard .widen {
+    animation: dashboard-widen 0.8s ease-out both;
+    transform-origin: left;
+  }
+}
+
+@keyframes dashboard-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes dashboard-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes dashboard-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dashboard-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes dashboard-widen {
+  from {
+    scale: 0 1;
+  }
+}
