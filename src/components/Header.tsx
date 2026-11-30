@@ -15,7 +15,9 @@ export function Header() {
         <Nav
           label="Main"
           linkAs={Link}
+          className="justify-end text-sm [--nav-gap:0_0.75rem] sm:text-base sm:[--nav-gap:0_1.5rem]"
           items={[
+            { href: '/about/', label: 'About' },
             { href: '/work/', label: 'Work' },
             { href: '/playground/', label: 'Playground' },
             { href: '/design-system/', label: 'Components' },
