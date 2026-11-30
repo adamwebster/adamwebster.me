@@ -19,6 +19,7 @@ The site runs at `http://localhost:3000`.
   wrong
 - `npm run lint`: run ESLint
 - `npm run typecheck`: check types
+- `npm run test:a11y`: build, then run the accessibility tests (below)
 - `npm run format`: run Prettier
 
 ## Content
@@ -54,6 +55,22 @@ Shared components themed by CSS tokens are in `src/design-system/`; its
   contact details in `info.ts`, dishes in `menu.ts`); its case study is at
   `/work/restaurant-website/`. The demo pages ask search engines not to index
   them.
+
+## Accessibility tests
+
+`npm run test:a11y` builds the site and tests it in Microsoft Edge:
+
+- `tests/pages.spec.ts` runs [axe](https://github.com/dequelabs/axe-core) on
+  every page, in light and dark colours, at desktop and phone widths, and checks
+  that nothing scrolls sideways. It also checks form errors, an open list,
+  calendar and dialog.
+- `tests/keyboard.spec.ts` uses the forms and custom controls from the keyboard.
+
+The tests block every request that leaves the computer, so the contact form is
+never sent. They do not replace trying the site with a screen reader, in Safari
+and Firefox, and on a real phone.
+
+On a computer without Edge, change `channel` in `playwright.config.ts`.
 
 ## Deploy
 

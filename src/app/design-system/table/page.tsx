@@ -85,6 +85,10 @@ export default function Page() {
               <C>hidden sm:table-cell</C>.
             </>,
             <>
+              While it scrolls, that space can be focused, so the arrow keys
+              work, and is named by the caption.
+            </>,
+            <>
               The direction is shown with an arrow and set as <C>aria-sort</C>.
             </>,
             <>

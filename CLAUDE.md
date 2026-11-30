@@ -48,7 +48,8 @@ longer offered, so don't present them as services.
 
 ## When changing things
 
-- Before finishing, run `npm run lint`, `npm run typecheck` and `npm run build`.
+- Before finishing, run `npm run lint`, `npm run typecheck` and
+  `npm run test:a11y`, which also builds.
 - Change a component, then update its page: examples are separate files in
   `_examples/`, but props and token tables are written by hand.
 - A component token that points at a colour must also be set on areas with their
