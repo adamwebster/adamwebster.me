@@ -60,3 +60,20 @@ Shared components themed by CSS tokens are in `src/design-system/`; its
 The build is a folder of static files (`out/`), so any web server or static
 host can serve it. If a demo later needs server code, remove `output: 'export'`
 from `next.config.ts` and choose a host that runs Node.
+
+To publish over SSH, create `.env.deploy` (it is not committed):
+
+```shell
+DEPLOY_HOST=user@example.com
+DEPLOY_DIR=/path/to/the/folder/the/web/server/serves
+```
+
+Then, from an up-to-date `master`:
+
+- `npm run deploy -- --dry-run`: build and list what differs from the live site
+- `npm run deploy`: check, build, upload and switch the live site
+- `npm run deploy -- --rollback`: swap back to the previous version
+
+The upload goes to `<folder>-next` and is swapped in once complete. The version
+it replaces is kept as `<folder>-previous`. The script needs `bash`, `ssh` and
+`rsync`, and asks before changing anything on the server.

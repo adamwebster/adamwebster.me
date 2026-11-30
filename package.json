@@ -9,6 +9,7 @@
     "build": "next build",
     "postbuild": "node scripts/fix-export-names.mjs",
     "lint": "eslint",
+    "deploy": "bash scripts/deploy.sh",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
   },
