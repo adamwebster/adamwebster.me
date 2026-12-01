@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/react/package.json'\\).version\\)\")",
+      "Bash(yarn -v)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(yarn remove *)",
+      "Bash(node -e \"console.log\\(JSON.stringify\\(require\\('./node_modules/react-router/package.json'\\).peerDependencies, null, 2\\)\\)\")",
+      "Bash(node -e \"const p=require\\('./node_modules/@adamwebster/fused-components/package.json'\\); console.log\\(JSON.stringify\\({dependencies:p.dependencies, peerDependencies:p.peerDependencies}, null, 2\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"console.log\\(require.resolve\\('lodash'\\)\\)\")",
+      "Bash(node -e \"console.log\\(require.resolve\\('babel-eslint'\\)\\)\")",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/@firebase/app/package.json'\\).main, require\\('./node_modules/@firebase/app/package.json'\\).version\\)\")",
+      "Bash(nohup yarn dev --port 5183 --strictPort)",
+      "Bash(echo \"started pid $!\")",
+      "Bash(curl -s -o /dev/null -w \"home: %{http_code}\\\\n\" http://localhost:5183/)",
+      "Bash(curl -s -o /dev/null -w \"article: %{http_code}\\\\n\" \"http://localhost:5183/articles/post/welcome-to-the-blog\")",
+      "Bash(curl -s http://localhost:5183/)",
+      "Bash(tail -60 /tmp/vite-dev.log)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"main.tsx: %{http_code}\\\\n\" \"http://localhost:5183/src/main.tsx\")",
+      "Bash(curl -s -o /dev/null -w \"App.tsx: %{http_code}\\\\n\" \"http://localhost:5183/src/App.tsx\")",
+      "Bash(curl -s -o /dev/null -w \"ArticlePostPage.tsx: %{http_code}\\\\n\" \"http://localhost:5183/src/pages/ArticlePostPage.tsx\")",
+      "Bash(curl -s -o /dev/null -w \"articles.ts: %{http_code}\\\\n\" \"http://localhost:5183/src/content/articles.ts\")",
+      "Bash(curl -s -o /dev/null -w \"index.tsx: %{http_code}\\\\n\" \"http://localhost:5183/src/pages/index.tsx\")",
+      "Bash(curl -s -o /dev/null -w \"welcome md: %{http_code}\\\\n\" \"http://localhost:5183/content/articles/welcome-to-the-blog.md\")",
+      "Bash(curl -s -o /dev/null -w \"switch article: %{http_code}\\\\n\" \"http://localhost:5183/content/articles/creating-an-accessible-switch-react.md\")",
+      "Bash(curl -s -o /dev/null -w \"visual feedback article: %{http_code}\\\\n\" \"http://localhost:5183/content/articles/creating-a-button-with-visual-feedback.md\")",
+      "Bash(curl -s -o /dev/null -w \"portfolio loginCard: %{http_code}\\\\n\" \"http://localhost:5183/content/portfolio/login-card.md\")",
+      "Bash(taskkill //F //PID 8152)",
+      "Bash(rm -rf \"d:\\\\sites\\\\adamwebster.me\\\\src\\\\firebase\")",
+      "Bash(rm -f /tmp/vite-dev.log)",
+      "Bash(powershell -Command \"Stop-Process -Id 42280 -Force\")",
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(npx tsc *)",
+      "Bash(curl -s \"http://localhost:5187/content/services/front-end-development.md\")",
+      "Bash(curl -s \"http://localhost:5187/content/services/front-end-development.md?import\")"
+    ]
+  }
+}
