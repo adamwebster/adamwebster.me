@@ -72,6 +72,29 @@ test('a dialog grows from its button and returns to it', async ({ page }) => {
   await expect(page.locator('.ds-dialog-ghost')).toHaveCount(0);
 });
 
+test('a drawer slides in from the edge and out again', async ({ page }) => {
+  await open(page, '/design-system/dialog/');
+  const opener = page.getByRole('button', { name: 'Show filters' });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Filters' });
+  await expect(dialog).toBeVisible();
+  const [opening] = await movements(page);
+  expect(opening.from).toBe('translateX(100%)');
+  await finish(page);
+
+  const box = (await dialog.boundingBox())!;
+  const { width, height } = page.viewportSize()!;
+  expect(box.x + box.width).toBeCloseTo(width, 0);
+  expect(box.height).toBeCloseTo(height, 0);
+
+  await page.keyboard.press('Escape');
+  const closing = (await movements(page)).find(m => m.ghost)!;
+  expect(closing.to).toBe('translateX(100%)');
+  await expect(opener).toBeFocused();
+  await finish(page);
+  await expect(page.locator('.ds-dialog-ghost')).toHaveCount(0);
+});
+
 test('reduced motion opens and closes with no movement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/design-system/dialog/');

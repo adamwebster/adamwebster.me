@@ -1,0 +1,181 @@
+/* The demo shop has its own look, scoped to its pages. */
+.store {
+  --background: light-dark(#f7f2ea, #151110);
+  --surface: light-dark(#fffdf9, #201a17);
+  --foreground: light-dark(#261c17, #f3ebe3);
+  --muted: light-dark(#6a594e, #c3b2a6);
+  --border: light-dark(#e5dacb, #3b302a);
+  --accent: light-dark(#9c4324, #f0a283);
+  --on-accent: light-dark(#ffffff, #1c1210);
+  --critical: light-dark(#a32020, #ff9a90);
+  --tile: light-dark(#ece1d0, #2d241f);
+  --shadow: 0 20px 40px -26px light-dark(rgb(90 50 30 / 0.45), rgb(0 0 0 / 0.9));
+
+  --radius-control: 0.75rem;
+  --button-radius: 999px;
+  --button-padding-x: 1.5rem;
+  --button-padding-y: 0.625rem;
+  --button-font-size: 0.9375rem;
+  --font-display:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --heading-tracking: -0.01em;
+  --card-title-size: 1.25rem;
+  --card-radius: 1.25rem;
+}
+
+.store .display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+}
+
+.store .eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* A photograph, or the space it will fill. */
+.store .tile {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--tile);
+}
+
+.store .photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.store .product-card {
+  overflow: hidden;
+}
+
+.store .product-card:hover {
+  --card-border: var(--accent);
+  --card-shadow: var(--shadow);
+}
+
+.store .tag {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  padding: 0.125rem 0.625rem;
+  color: var(--accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.store .tag-out {
+  background: color-mix(in oklab, var(--muted) 14%, transparent);
+  color: var(--muted);
+}
+
+.store .meter {
+  background: var(--accent);
+}
+
+/* The mark beside the cart link while there is something in it. */
+.store .cart-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* The tick on a placed order. */
+.store .tick {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Movement is decoration only, and is left out for anyone who asks for less. */
+@media (prefers-reduced-motion: no-preference) {
+  /* `backwards` leaves nothing behind once it ends, so hover can move cards. */
+  .store .rise {
+    animation: store-rise 0.5s ease-out backwards;
+    animation-delay: calc(var(--order, 0) * 60ms);
+  }
+
+  .store .product-card {
+    transition:
+      translate 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .store .product-card:hover {
+    translate: 0 -4px;
+  }
+
+  .store .product-card .photo {
+    transition: scale 0.5s ease;
+  }
+
+  .store .product-card:hover .photo {
+    scale: 1.05;
+  }
+
+  /* The component's own transitions, and the press. */
+  .store .ds-button {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      filter 0.15s,
+      scale 0.1s;
+  }
+
+  .store .ds-button:not(.ds-button-link, :disabled, [aria-disabled]):active {
+    scale: 0.97;
+  }
+
+  .store .cart-dot {
+    animation: store-pop 0.45s ease-out;
+  }
+
+  .store .meter {
+    transition: width 0.4s ease;
+  }
+
+  .store .tick circle,
+  .store .tick path {
+    stroke-dasharray: 1;
+    animation: store-draw 0.5s ease-out 0.15s backwards;
+  }
+
+  .store .tick path {
+    animation-delay: 0.55s;
+    animation-duration: 0.35s;
+  }
+}
+
+@keyframes store-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes store-pop {
+  40% {
+    scale: 1.9;
+  }
+}
+
+@keyframes store-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/playground/',
     '/work/design-system/',
     '/work/saas-dashboard/',
+    '/work/online-store/',
     '/work/restaurant-website/',
     '/demos/dashboard/',
   ].map(path => ({ url: `${site.url}${path}` }));

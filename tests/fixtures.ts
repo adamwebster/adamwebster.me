@@ -25,6 +25,19 @@ export async function signIn(page: Page) {
   ).toBeVisible();
 }
 
+/** Puts a few things in the store's cart before its pages are opened. */
+export async function fillCart(page: Page) {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'store-cart',
+      JSON.stringify([
+        { slug: 'stoneware-mug', choice: '250 ml', quantity: 2 },
+        { slug: 'linen-napkins', choice: '35 cm', quantity: 1 },
+      ]),
+    ),
+  );
+}
+
 /** Waits for the dashboard's pretend data to arrive. */
 export async function settled(page: Page) {
   await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);

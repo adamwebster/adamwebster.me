@@ -125,7 +125,7 @@ export default function HomePage() {
             All work
           </Link>
         </SectionHeading>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {projects.map(project => (
             <ProjectCard key={project.title} project={project} />
           ))}

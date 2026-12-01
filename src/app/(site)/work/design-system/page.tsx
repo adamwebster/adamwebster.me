@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: 'The problem',
-    body: 'A portfolio, a dashboard and a restaurant website should each look like themselves, without three separate copies of every button, field and table to keep in step.',
+    body: 'A portfolio, a dashboard, a shop and a restaurant website should each look like themselves, without four separate copies of every button, field and table to keep in step.',
   },
   {
     title: 'Design decisions',

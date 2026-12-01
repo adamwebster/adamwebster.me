@@ -23,6 +23,7 @@ const SHOTS = [
       );
     },
   },
+  { name: 'online-store', path: '/demos/store/' },
   { name: 'restaurant-website', path: '/demos/restaurant/' },
 ];
 
