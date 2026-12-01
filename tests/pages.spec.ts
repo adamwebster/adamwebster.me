@@ -2,9 +2,12 @@ import { readdirSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { Page } from '@playwright/test';
-import { expect, open, settled, signIn, test } from './fixtures';
+import { expect, fillCart, open, settled, signIn, test } from './fixtures';
 
 const APP = join(__dirname, '..', 'src', 'app');
+
+/** The address tested for a page whose folder stands for many. */
+const EXAMPLES: Record<string, string> = { '[slug]': 'stoneware-mug' };
 
 /** Every page in the app, so a new one is checked without being listed here. */
 const ROUTES = readdirSync(APP, { recursive: true, encoding: 'utf8' })
@@ -14,7 +17,8 @@ const ROUTES = readdirSync(APP, { recursive: true, encoding: 'utf8' })
       .split(sep)
       .slice(0, -1)
       // Route groups such as (site) are not part of the address.
-      .filter(part => !part.startsWith('('));
+      .filter(part => !part.startsWith('('))
+      .map(part => EXAMPLES[part] ?? part);
     return parts.length ? `/${parts.join('/')}/` : '/';
   })
   .sort();
@@ -32,9 +36,31 @@ async function violations(page: Page) {
   );
 }
 
+/** How far the page is wider than the screen. */
+const overflow = (page: Page) =>
+  page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+
 for (const scheme of ['light', 'dark'] as const) {
   test.describe(`${scheme} colours`, () => {
     test.use({ colorScheme: scheme });
+
+    // Otherwise the cart and checkout would only be tested empty.
+    test('a cart with things in it passes axe and fits', async ({ page }) => {
+      await fillCart(page);
+      for (const route of ['/demos/store/cart/', '/demos/store/checkout/']) {
+        await open(page, route);
+        expect.soft(await violations(page), route).toEqual([]);
+        expect
+          .soft(await overflow(page), `${route} sideways scrolling`)
+          .toBeLessThanOrEqual(0);
+      }
+      await page.getByRole('button', { name: 'Place order' }).click();
+      expect.soft(await violations(page), 'checkout errors').toEqual([]);
+    });
 
     for (const route of ROUTES) {
       test(`${route} passes axe and fits the screen`, async ({ page }) => {
@@ -46,12 +72,10 @@ for (const scheme of ['light', 'dark'] as const) {
         }
         expect.soft(await violations(page)).toEqual([]);
 
-        const overflow = await page.evaluate(
-          () =>
-            document.documentElement.scrollWidth -
-            document.documentElement.clientWidth,
-        );
-        expect(overflow, 'sideways scrolling in pixels').toBeLessThanOrEqual(0);
+        expect(
+          await overflow(page),
+          'sideways scrolling in pixels',
+        ).toBeLessThanOrEqual(0);
       });
     }
 
@@ -65,6 +89,13 @@ for (const scheme of ['light', 'dark'] as const) {
       await open(page, '/demos/restaurant/visit/');
       await page.getByRole('button', { name: /^Date/ }).click();
       expect.soft(await violations(page), 'open calendar').toEqual([]);
+
+      await open(page, '/demos/store/products/stoneware-mug/');
+      await page.getByRole('button', { name: 'Add to cart' }).click();
+      await expect(
+        page.getByRole('dialog', { name: 'Your cart' }),
+      ).toBeVisible();
+      expect.soft(await violations(page), 'open cart drawer').toEqual([]);
 
       await open(page, '/demos/dashboard/customers/');
       await signIn(page);

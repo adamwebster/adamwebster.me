@@ -38,6 +38,20 @@ export const projects: Project[] = [
     href: '/work/saas-dashboard/',
   },
   {
+    title: 'Online store',
+    category: 'Front-end demo (concept project)',
+    summary:
+      'A shop for invented home goods, with filters and search, product pages, a cart that is remembered and a checkout.',
+    tools: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      src: '/work/online-store.jpg',
+      width: 1280,
+      height: 960,
+      alt: 'The shop home page, with category filters over a grid of products',
+    },
+    href: '/work/online-store/',
+  },
+  {
     title: 'Restaurant website',
     category: 'Front-end demo (concept project)',
     summary:

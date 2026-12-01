@@ -63,6 +63,10 @@ that the site expects. To change a component, commit and push inside
   `src/demos/dashboard/brands.ts` and coloured by the `.brand-*` rules in
   `src/app/demos/dashboard/dashboard.css`. Code is in `src/demos/dashboard/`; its
   case study is at `/work/saas-dashboard/`.
+- `/demos/store/`: online store for an invented shop, with filters, product
+  pages, a cart kept in the browser and a checkout that sends nothing. Code is in
+  `src/demos/store/` (products and delivery prices in `products.ts`); its case
+  study is at `/work/online-store/`.
 - `/demos/restaurant/`: website for an invented restaurant, with a menu and a
   booking form that sends nothing. Code is in `src/demos/restaurant/` (hours and
   contact details in `info.ts`, dishes in `menu.ts`); its case study is at
@@ -82,6 +86,7 @@ that the site expects. To change a component, commit and push inside
   dashboard demo.
 - `tests/dialog.spec.ts` checks that dialogs open from their button, return to
   it, and stay still when reduced motion is requested.
+- `tests/store.spec.ts` filters the shop, fills the cart and checks out.
 - `tests/theme.spec.ts` checks the light and dark toggle on every site.
 - `tests/brands.spec.ts` runs axe on each dashboard brand in light and dark.
 

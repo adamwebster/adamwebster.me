@@ -22,6 +22,7 @@ const SITES = [
   '/',
   '/design-system/',
   '/demos/restaurant/',
+  '/demos/store/',
   '/demos/dashboard/',
 ];
 

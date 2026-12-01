@@ -8,7 +8,8 @@ design system.
 
 ## Goal
 
-- Make the demos (subscription dashboard, restaurant site) look better.
+- Make the demos (subscription dashboard, online store, restaurant site) look
+  better.
 - Build a common, token-based React design system that supports all the sites.
   Tokens alone should be able to restyle it for different kinds of site.
 - All elements and fields are custom code, with no third-party component
@@ -33,11 +34,14 @@ longer offered, so don't present them as services.
 
 ## Where it stands
 
-- Components are in `src/design-system/`, and the portfolio pages and both
-  demos use them.
+- Components are in `src/design-system/`, and the portfolio pages and all
+  three demos use them.
 - The documentation site is in `src/app/design-system/`. It asks search engines
   not to index it.
-- Both demos have had one restrained polish pass.
+- The dashboard has been redesigned. The restaurant has had one restrained
+  polish pass.
+- The online store uses free Unsplash photos, credited in its case study. It has
+  no card fields.
 
 ## Left to do
 

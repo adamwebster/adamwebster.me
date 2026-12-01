@@ -11,6 +11,7 @@ import {
   type Token,
 } from '../_docs/Docs';
 import DialogBasic from '../_examples/dialog-basic';
+import DialogDrawer from '../_examples/dialog-drawer';
 
 export const metadata: Metadata = { title: 'Dialog' };
 
@@ -21,6 +22,12 @@ const PROPS_0: Prop[] = [
     '() => void',
     'required',
     'Called by the close button and the Escape key. Stop rendering the dialog here.',
+  ],
+  [
+    'placement',
+    "'center' | 'drawer'",
+    "'center'",
+    'A drawer runs down the right-hand edge.',
   ],
   [
     'children',
@@ -37,19 +44,26 @@ const TOKENS: Token[] = [
   ['--dialog-padding', '1.5rem', 'Padding'],
   ['--dialog-background', '--surface', 'Fill'],
   ['--dialog-backdrop', 'half-transparent black', 'Shade behind it'],
+  ['--drawer-width', '25rem', 'Widest a drawer gets'],
 ];
 
 export default function Page() {
   return (
     <DocPage
       title="Dialog"
-      summary="A modal window for a short task or a confirmation."
+      summary="A modal window or side drawer, for a short task or a confirmation."
       imports="Dialog"
     >
       <Section title="Examples">
         <p>Render it to open it, and stop rendering it to close it.</p>
         <Example file="dialog-basic">
           <DialogBasic />
+        </Example>
+        <p>
+          A drawer suits something to look over beside the page, such as a cart.
+        </p>
+        <Example file="dialog-drawer">
+          <DialogDrawer />
         </Example>
       </Section>
       <Section title="How it works">
@@ -71,7 +85,14 @@ export default function Page() {
               element has gone, such as a button in a deleted row, it shrinks
               where it is. Nothing moves for people who ask for reduced motion.
             </>,
-            <>Clicking outside the dialog does not close it.</>,
+            <>
+              A drawer slides in from the edge and out again. Its content is a
+              column, so a list can scroll above buttons that stay put.
+            </>,
+            <>
+              Clicking outside a drawer closes it. Clicking outside a centred
+              dialog does not, so a half-filled form is not lost.
+            </>,
           ]}
         />
       </Section>

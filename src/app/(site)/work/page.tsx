@@ -17,9 +17,9 @@ export default function WorkPage() {
         Things I’ve built
       </h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        A component library, and two demo sites that put it to use.
+        A component library, and three demo sites that put it to use.
       </p>
-      <ul className="mt-12 grid gap-6 md:grid-cols-2">
+      <ul className="mt-12 grid gap-6 md:grid-cols-3">
         <ProjectCard project={lead} heading="h2" wide />
         {rest.map(project => (
           <ProjectCard key={project.title} project={project} heading="h2" />
