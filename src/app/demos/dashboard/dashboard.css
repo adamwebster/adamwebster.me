@@ -1,58 +1,287 @@
-/* The demo has its own look. Chart colours are a validated, colour-blind
-   safe set, checked separately for the light and dark surfaces. */
+/* The demo has its own look, and shows white labelling: the default brand is
+   set on .dashboard, and each other brand below changes only tokens. Chart
+   colours are validated, colour-blind safe sets, checked separately for the
+   light and dark surfaces. */
 .dashboard {
-  --background: #f9f9f7;
-  --surface: #fcfcfb;
-  --foreground: #0b0b0b;
-  --muted: #52514e;
-  --border: #e1e0d9;
-  --accent: #1c5cab;
-  --on-accent: #ffffff;
-  --good: #006300;
-  --critical: #b42a2a;
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --axis-text: #6b6a65;
+  --background: light-dark(#f4f3fb, #0d0c17);
+  --surface: light-dark(#ffffff, #17152a);
+  --foreground: light-dark(#14122b, #efedfa);
+  --muted: light-dark(#55526e, #b6b2d3);
+  --border: light-dark(#e4e1f2, #2b2845);
+  --accent: light-dark(#5b3fd6, #a996ff);
+  --on-accent: light-dark(#ffffff, #14122b);
+  --good: light-dark(#006b3c, #3fd08a);
+  --critical: light-dark(#b42a2a, #f08080);
+  --series-1: light-dark(#6a4be0, #8b74f0);
+  --series-2: light-dark(#e8663d, #d9602e);
+  --series-3: light-dark(#0f9f8c, #12a08c);
+  --grid: light-dark(#ebe9f5, #262340);
+  --axis: light-dark(#c9c5dd, #3b3760);
+  --axis-text: light-dark(#65627d, #9d99bd);
   --shadow:
-    0 1px 2px rgb(11 11 11 / 0.05), 0 12px 28px -18px rgb(11 11 11 / 0.25);
-}
-
-@media (prefers-color-scheme: dark) {
-  .dashboard {
-    --background: #0d0d0d;
-    --surface: #1a1a19;
-    --foreground: #f0efec;
-    --muted: #c3c2b7;
-    --border: #2c2c2a;
-    --accent: #6da7ec;
-    --on-accent: #0b0b0b;
-    --good: #1fb81f;
-    --critical: #e66767;
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --grid: #2c2c2a;
-    --axis: #383835;
-    --axis-text: #98968f;
-    --shadow: 0 12px 28px -18px rgb(0 0 0 / 0.9);
-  }
+    0 1px 2px light-dark(rgb(30 20 80 / 0.06), transparent),
+    0 18px 40px -24px light-dark(rgb(48 32 128 / 0.35), rgb(0 0 0 / 0.9));
+  /* Avatar text, in five hues. */
+  --tint-1: light-dark(#5b3fd6, #bcaeff);
+  --tint-2: light-dark(#b0431c, #ffab8a);
+  --tint-3: light-dark(#0a6e61, #5fd9c6);
+  --tint-4: light-dark(#a62f74, #ff9fd0);
+  --tint-5: light-dark(#1c5cab, #8fc0f5);
 }
 
 .dashboard {
-  --heading-tracking: -0.01em;
+  /* What a brand may change besides its colours above. */
+  --brand-from: #7650e6;
+  --brand-to: #5237c9;
+  --brand-mark-end: #12a08c;
+  --brand-glow: rgb(124 92 240 / 0.45);
+  --brand-glow-2: rgb(18 160 140 / 0.28);
+  --brand-panel: #14112e;
+  --brand-panel-deep: #1a163c;
+  --brand-panel-raised: #221d4d;
+  --brand-panel-muted: #bdb7e6;
+  --brand-panel-accent: #b9a9ff;
+  --brand-line: #5eead4;
+  --brand-nav-radius: 0.75rem;
+  --radius-control: 0.625rem;
+  --card-radius: 1.125rem;
+  --dialog-radius: 1.125rem;
+  /* Unset unless a brand says otherwise, even inside another brand. */
+  --button-radius: initial;
+  --font-display: initial;
+  --heading-tracking: -0.015em;
   --card-title-size: 0.9375rem;
   --card-shadow: var(--shadow);
+  --button-primary-background: linear-gradient(
+    135deg,
+    var(--brand-from),
+    var(--brand-to)
+  );
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 8px 18px -8px var(--brand-glow);
 }
 
-/* A deep blue panel, the same in both colour schemes. */
+/* Soft light behind the screens. */
+.dashboard .app-main {
+  background:
+    radial-gradient(
+      55rem 26rem at 85% -6rem,
+      color-mix(in oklab, var(--series-1) 14%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      40rem 22rem at 5% -8rem,
+      color-mix(in oklab, var(--series-3) 10%, transparent),
+      transparent
+    );
+}
+
+.dashboard .page-title {
+  font-family: var(--font-display, inherit);
+  font-size: 1.875rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* Areas with their own dark colours, the same in both colour schemes. */
+.dashboard .sidebar,
+.dashboard .feature,
+.dashboard .hero-panel {
+  --surface: var(--brand-panel-raised);
+  --background: var(--brand-panel-deep);
+  --foreground: #f6f5fb;
+  --muted: var(--brand-panel-muted);
+  --border: rgb(255 255 255 / 0.14);
+  --accent: var(--brand-panel-accent);
+  --on-accent: var(--brand-panel);
+  --good: #5ee6a8;
+  --critical: #ff9d9d;
+  color: var(--foreground);
+}
+
+.dashboard .sidebar {
+  --tint-1: #bcaeff;
+  --tint-2: #ffab8a;
+  --tint-3: #5fd9c6;
+  --tint-4: #ff9fd0;
+  --tint-5: #8fc0f5;
+  --nav-radius: var(--brand-nav-radius);
+  --nav-current-background: linear-gradient(
+    135deg,
+    var(--brand-from),
+    var(--brand-to)
+  );
+  --nav-current-text: #ffffff;
+  --nav-current-shadow: 0 10px 22px -10px var(--brand-glow);
+  --field-background: rgb(255 255 255 / 0.06);
+  --popup-background: var(--brand-panel-raised);
+  --button-secondary-background: rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(18rem 16rem at 0% 0%, var(--brand-glow), transparent),
+    radial-gradient(16rem 18rem at 100% 100%, var(--brand-glow-2), transparent),
+    var(--brand-panel);
+}
+
+/* The headline figure and its chart. */
+.dashboard .feature {
+  --series-1: var(--brand-line);
+  --grid: rgb(255 255 255 / 0.1);
+  --axis: rgb(255 255 255 / 0.28);
+  --axis-text: var(--brand-panel-muted);
+  --card-border: transparent;
+  --card-background:
+    radial-gradient(60% 80% at 100% 0%, var(--brand-glow), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, var(--brand-glow-2), transparent 70%),
+    var(--brand-panel-deep);
+}
+
+.dashboard .feature .draw {
+  filter: drop-shadow(
+    0 6px 8px color-mix(in srgb, var(--brand-line) 45%, transparent)
+  );
+}
+
 .dashboard .hero-panel {
   background:
-    radial-gradient(70% 60% at 90% 0%, rgb(57 135 229 / 0.55), transparent 70%),
-    linear-gradient(160deg, #15396b, #0a1a33);
-  color: #f2f6fc;
+    radial-gradient(70% 60% at 90% 0%, var(--brand-glow), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, var(--brand-glow-2), transparent 70%),
+    var(--brand-panel-deep);
+}
+
+.dashboard .mark {
+  border-radius: var(--radius-control);
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-mark-end));
+}
+
+.dashboard .avatar {
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, currentColor 14%, transparent);
+}
+
+.dashboard .stat-icon {
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+/* A small picture of a brand, in its own colours. */
+.dashboard.brand-preview {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--background);
+}
+
+.dashboard.brand-preview .chip {
+  border-radius: var(--button-radius, var(--radius-control));
+  background: var(--button-primary-background);
+}
+
+/* Harborline */
+.dashboard.brand-harbor {
+  --background: light-dark(#f1f6fa, #08121b);
+  --surface: light-dark(#ffffff, #0f1e2b);
+  --foreground: light-dark(#0c1b2a, #e8f2f9);
+  --muted: light-dark(#475b6e, #a9c0d2);
+  --border: light-dark(#d9e5ee, #213749);
+  --accent: light-dark(#0b63a8, #6cc0f5);
+  --on-accent: light-dark(#ffffff, #08121b);
+  --series-1: light-dark(#1679c4, #2f8fd8);
+  --series-2: light-dark(#d9622a, #cf6a2c);
+  --series-3: light-dark(#8a4fc4, #9a70dd);
+  --grid: light-dark(#e3edf4, #1a2f40);
+  --axis: light-dark(#bdd0de, #2f4a60);
+  --axis-text: light-dark(#52687b, #8fa8bc);
+  --shadow: 0 1px 3px light-dark(rgb(12 40 70 / 0.12), rgb(0 0 0 / 0.5));
+  --tint-1: light-dark(#0b63a8, #8fd0ff);
+  --brand-from: #0b6fb8;
+  --brand-to: #0a4f80;
+  --brand-mark-end: #35b4d6;
+  --brand-glow: rgb(40 150 220 / 0.4);
+  --brand-glow-2: rgb(255 190 60 / 0.16);
+  --brand-panel: #061a2b;
+  --brand-panel-deep: #0a2238;
+  --brand-panel-raised: #0e2b45;
+  --brand-panel-muted: #a8c8e0;
+  --brand-panel-accent: #7ccbff;
+  --brand-line: #ffd166;
+  --brand-nav-radius: 0.25rem;
+  --radius-control: 0.25rem;
+  --card-radius: 0.375rem;
+  --dialog-radius: 0.375rem;
+}
+
+/* Fernway */
+.dashboard.brand-fernway {
+  --background: light-dark(#f6f5ee, #0e150f);
+  --surface: light-dark(#fffefa, #172019);
+  --foreground: light-dark(#17211a, #eaf2e9);
+  --muted: light-dark(#4e5d52, #adc0b0);
+  --border: light-dark(#e2e0d0, #2b3a2e);
+  --accent: light-dark(#2c6e3f, #7fd195);
+  --on-accent: light-dark(#ffffff, #0e150f);
+  --series-1: light-dark(#2f8a4c, #35a05a);
+  --series-2: light-dark(#4a68c9, #6486dd);
+  --series-3: light-dark(#c4622d, #cc6a32);
+  --grid: light-dark(#ebe9dc, #233026);
+  --axis: light-dark(#cbc8b3, #3a4c3e);
+  --axis-text: light-dark(#5d6a60, #93a897);
+  --shadow: 0 18px 40px -28px light-dark(rgb(30 70 40 / 0.4), rgb(0 0 0 / 0.9));
+  --tint-1: light-dark(#2c6e3f, #9be3ae);
+  --brand-from: #2f7d46;
+  --brand-to: #1f5c33;
+  --brand-mark-end: #8aa832;
+  --brand-glow: rgb(90 180 100 / 0.35);
+  --brand-glow-2: rgb(230 195 80 / 0.2);
+  --brand-panel: #0f2417;
+  --brand-panel-deep: #14301f;
+  --brand-panel-raised: #1a3826;
+  --brand-panel-muted: #b4d3bd;
+  --brand-panel-accent: #9be3ae;
+  --brand-line: #f2d16b;
+  --brand-nav-radius: 999px;
+  --button-radius: 999px;
+  --radius-control: 0.875rem;
+  --card-radius: 1.5rem;
+  --dialog-radius: 1.5rem;
+  --font-display:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --card-title-size: 1.125rem;
+}
+
+/* Emberly */
+.dashboard.brand-ember {
+  --background: light-dark(#fcf4f4, #160c11);
+  --surface: light-dark(#ffffff, #25141c);
+  --foreground: light-dark(#2a0f19, #faedf1);
+  --muted: light-dark(#6d4f5a, #d4b3bf);
+  --border: light-dark(#f0dde2, #432733);
+  --accent: light-dark(#b02a57, #ff93b0);
+  --on-accent: light-dark(#ffffff, #25141c);
+  --series-1: light-dark(#c9356a, #e05a88);
+  --series-2: light-dark(#a87000, #b87d12);
+  --series-3: light-dark(#008fb3, #1496a6);
+  --grid: light-dark(#f4e7ea, #351f29);
+  --axis: light-dark(#dcc3ca, #533442);
+  --axis-text: light-dark(#735a63, #b4929e);
+  --shadow: 0 18px 40px -26px light-dark(rgb(120 30 60 / 0.4), rgb(0 0 0 / 0.9));
+  --tint-1: light-dark(#b02a57, #ffabc4);
+  --brand-from: #c03560;
+  --brand-to: #962048;
+  --brand-mark-end: #f08c3c;
+  --brand-glow: rgb(235 80 130 / 0.38);
+  --brand-glow-2: rgb(255 160 60 / 0.22);
+  --brand-panel: #2a0f1c;
+  --brand-panel-deep: #381326;
+  --brand-panel-raised: #45182c;
+  --brand-panel-muted: #e8bccb;
+  --brand-panel-accent: #ffabc4;
+  --brand-line: #ffc46b;
+  --brand-nav-radius: 1rem;
+  --radius-control: 1rem;
+  --card-radius: 1.75rem;
+  --dialog-radius: 1.75rem;
 }
 
 /* Movement is decoration only, and is left out for anyone who asks for less. */
@@ -110,5 +339,17 @@
 @keyframes dashboard-widen {
   from {
     scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard .sweep {
+    animation: dashboard-sweep 0.9s ease-out both;
+  }
+}
+
+@keyframes dashboard-sweep {
+  from {
+    stroke-dasharray: 0 100;
   }
 }

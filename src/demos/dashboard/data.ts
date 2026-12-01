@@ -27,6 +27,8 @@ export interface Customer {
   billedFrom?: number;
   /** Month index the subscription ended, when cancelled. */
   ended?: number;
+  /** Set when billing starts during the visit, so nothing is collected yet. */
+  awaitingPayment?: boolean;
 }
 
 export const MONTH_COUNT = 24;
@@ -114,13 +116,13 @@ export function createCustomers(): Customer[] {
   return customers;
 }
 
-const billingStart = (c: Customer) => c.billedFrom ?? c.joined;
+export const billingStart = (c: Customer) => c.billedFrom ?? c.joined;
 
 /** False for trials, including trials cancelled before they were billed. */
-const hasPaid = (c: Customer) =>
+export const hasPaid = (c: Customer) =>
   c.status !== 'Trial' && (c.ended === undefined || c.ended > billingStart(c));
 
-const isPaying = (c: Customer, month: number) =>
+export const isPaying = (c: Customer, month: number) =>
   hasPaid(c) &&
   billingStart(c) <= month &&
   (c.ended === undefined || c.ended > month);

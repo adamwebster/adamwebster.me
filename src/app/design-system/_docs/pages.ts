@@ -34,6 +34,7 @@ export const SECTIONS = [
       page('disclosure', 'Disclosure'),
       page('dialog', 'Dialog'),
       page('nav', 'Nav'),
+      page('theme-toggle', 'ThemeToggle'),
     ],
   },
   {

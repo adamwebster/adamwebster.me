@@ -77,7 +77,10 @@ export default function Theming() {
         <Code>{`<div className="bakery bg-background text-foreground">…</div>`}</Code>
         <Notes
           items={[
-            <>Give the colours dark values in a prefers-color-scheme query.</>,
+            <>
+              Give each colour both values with <C>light-dark(light, dark)</C>,
+              so that <C>ThemeToggle</C> can switch them.
+            </>,
             <>
               The existing themes are <C>.portfolio</C> in <C>globals.css</C>,{' '}
               <C>.dashboard</C> and <C>.restaurant</C>, each beside its pages.

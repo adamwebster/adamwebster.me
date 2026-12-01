@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { themeScript } from '@/design-system/themeScript';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -20,7 +21,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // The head script may set data-theme before React takes over.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">{children}</body>
     </html>
   );

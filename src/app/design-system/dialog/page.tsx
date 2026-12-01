@@ -66,6 +66,11 @@ export default function Page() {
             <>
               When it closes, focus returns to the element that had it before.
             </>,
+            <>
+              It grows out of that element and shrinks back into it. If the
+              element has gone, such as a button in a deleted row, it shrinks
+              where it is. Nothing moves for people who ask for reduced motion.
+            </>,
             <>Clicking outside the dialog does not close it.</>,
           ]}
         />

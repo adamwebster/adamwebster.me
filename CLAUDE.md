@@ -17,6 +17,15 @@ design system.
 - Document every component, with how it works and its props, at
   `/design-system/`.
 
+## Standards for every site
+
+- Every site and demo, new ones included, has a light and dark toggle:
+  `ThemeToggle` from the design system. Colours follow the device until the
+  visitor chooses. Give each colour both values with `light-dark()`; do not use
+  `prefers-color-scheme` queries in CSS.
+- The dashboard demo is white-labelled. A brand sets tokens only, so new
+  colours there need a value for each brand in `dashboard.css`.
+
 ## Focus of the portfolio
 
 Front-end development and building components. Logo and web design are no
@@ -48,6 +57,9 @@ longer offered, so don't present them as services.
 
 ## When changing things
 
+- `src/design-system/` is a submodule of the private `adamwebster-ui` repo. This
+  repo is public: never copy component source into it. Commit and push component
+  changes inside the submodule first, then commit the new submodule version here.
 - Before finishing, run `npm run lint`, `npm run typecheck` and
   `npm run test:a11y`, which also builds.
 - Change a component, then update its page: examples are separate files in

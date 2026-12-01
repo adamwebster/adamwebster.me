@@ -1,12 +1,13 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { AccountStore, useAccount } from './account';
 import { createCustomers, CURRENT_MONTH, Customer } from './data';
 
 /** Lets a visitor see how each screen behaves when the data is not ideal. */
 export type Scenario = 'sample' | 'empty' | 'error';
 
-interface Store {
+interface Store extends AccountStore {
   customers: Customer[];
   scenario: Scenario;
   setScenario: (scenario: Scenario) => void;
@@ -22,9 +23,11 @@ const StoreContext = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [all, setAll] = useState(createCustomers);
   const [scenario, setScenario] = useState<Scenario>('sample');
+  const account = useAccount();
 
   const store = useMemo<Store>(
     () => ({
+      ...account,
       customers: scenario === 'empty' ? [] : all,
       scenario,
       setScenario,
@@ -32,14 +35,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         // Adding to an empty workspace starts from that customer alone.
         const base = scenario === 'empty' ? [] : all;
         const id = Math.max(0, ...all.map(c => c.id)) + 1;
-        setAll([{ ...customer, id, joined: CURRENT_MONTH }, ...base]);
+        const added = {
+          ...customer,
+          id,
+          joined: CURRENT_MONTH,
+          awaitingPayment: customer.status === 'Active',
+        };
+        setAll([added, ...base]);
         setScenario('sample');
       },
       convertTrial: id =>
         setAll(list =>
           list.map(c =>
             c.id === id
-              ? { ...c, status: 'Active', billedFrom: CURRENT_MONTH }
+              ? {
+                  ...c,
+                  status: 'Active',
+                  billedFrom: CURRENT_MONTH,
+                  awaitingPayment: true,
+                }
               : c,
           ),
         ),
@@ -59,7 +73,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ),
         ),
     }),
-    [all, scenario],
+    [account, all, scenario],
   );
 
   return (

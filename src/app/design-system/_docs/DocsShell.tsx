@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Button, Field, Nav, Select } from '@/design-system';
+import { Button, Field, Nav, Select, ThemeToggle } from '@/design-system';
 import { SECTIONS } from './pages';
 import { ThemeContext, THEMES } from './themes';
 
@@ -25,7 +25,10 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <aside className="border-b border-border p-4 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r">
-        <p className="px-3 text-lg font-bold">Design system</p>
+        <div className="flex items-center justify-between gap-3 pl-3">
+          <p className="text-lg font-bold">Design system</p>
+          <ThemeToggle />
+        </div>
         <Field label="Theme" quiet className="mt-4 px-3">
           <Select
             value={theme}

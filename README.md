@@ -4,7 +4,11 @@ Portfolio site for Adam Webster, built with Next.js, TypeScript and Tailwind CSS
 
 ## Quick start
 
+The components are in a private repository, added here as a git submodule, so
+building the site needs access to it:
+
 ```shell
+git submodule update --init
 npm install
 npm run dev
 ```
@@ -25,7 +29,8 @@ The site runs at `http://localhost:3000`.
 ## Content
 
 - Site name, role and description: `src/lib/site.ts`
-- Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`
+- Work shown on the Work page: `src/lib/projects.ts`, with images in `public/work/`.
+  They are screenshots; `npm run screenshots` takes them again.
 
 ## Contact form
 
@@ -42,14 +47,22 @@ check the equivalent if you use another service.
 
 ## Design system
 
-Shared components themed by CSS tokens are in `src/design-system/`; its
-`README.md` lists the components and tokens.
+The shared components, themed by CSS tokens, are not part of this repository.
+They are private, and appear at `src/design-system/` as a submodule. Their
+documentation pages are public, in `src/app/design-system/`.
+
+After pulling, run `git submodule update` to match the version of the components
+that the site expects. To change a component, commit and push inside
+`src/design-system/` first, then commit the site.
 
 ## Demos
 
 - `/demos/dashboard/`: subscription dashboard with invented data, held in the
-  browser. Code is in `src/demos/dashboard/`; its case study is at
-  `/work/saas-dashboard/`.
+  browser: overview, customers, billing, reports (with CSV export) and settings.
+  It shows white labelling: the brands are listed in
+  `src/demos/dashboard/brands.ts` and coloured by the `.brand-*` rules in
+  `src/app/demos/dashboard/dashboard.css`. Code is in `src/demos/dashboard/`; its
+  case study is at `/work/saas-dashboard/`.
 - `/demos/restaurant/`: website for an invented restaurant, with a menu and a
   booking form that sends nothing. Code is in `src/demos/restaurant/` (hours and
   contact details in `info.ts`, dishes in `menu.ts`); its case study is at
@@ -65,6 +78,12 @@ Shared components themed by CSS tokens are in `src/design-system/`; its
   that nothing scrolls sideways. It also checks form errors, an open list,
   calendar and dialog.
 - `tests/keyboard.spec.ts` uses the forms and custom controls from the keyboard.
+- `tests/dashboard.spec.ts` works through billing, reports and settings in the
+  dashboard demo.
+- `tests/dialog.spec.ts` checks that dialogs open from their button, return to
+  it, and stay still when reduced motion is requested.
+- `tests/theme.spec.ts` checks the light and dark toggle on every site.
+- `tests/brands.spec.ts` runs axe on each dashboard brand in light and dark.
 
 The tests block every request that leaves the computer, so the contact form is
 never sent. They do not replace trying the site with a screen reader, in Safari

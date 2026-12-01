@@ -120,7 +120,7 @@ export function Customers() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
+        <h1 className="page-title">Customers</h1>
         <Button onClick={() => setAdding(true)}>Add customer</Button>
       </div>
 

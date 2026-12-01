@@ -3,9 +3,11 @@
 import { Button, Card, Field, Input } from '@/design-system';
 import { useEffect, useRef, useState } from 'react';
 import { setSignedIn } from './session';
+import { useStore } from './store';
 import { Mark } from './ui';
 
 export function SignIn() {
+  const { brand, productName } = useStore();
   const [busy, setBusy] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -18,11 +20,11 @@ export function SignIn() {
       >
         <div className="hero-panel hidden flex-col justify-between gap-8 p-8 md:flex">
           <p className="flex items-center gap-2 text-lg font-bold">
-            <Mark />
-            Acme Metrics
+            <Mark path={brand.mark} />
+            {productName}
           </p>
           <p className="text-3xl font-semibold leading-tight">
-            See where your revenue is heading.
+            {brand.tagline}
           </p>
           <svg viewBox="0 0 240 90" className="w-full" aria-hidden="true">
             <path
@@ -30,7 +32,7 @@ export function SignIn() {
               pathLength={1}
               d="M4 76C30 72 40 56 66 60S104 70 128 46s44-6 64-22 28-14 44-18"
               fill="none"
-              stroke="#8fc0f5"
+              stroke="var(--brand-line)"
               strokeWidth="3"
               strokeLinecap="round"
             />
@@ -45,7 +47,7 @@ export function SignIn() {
           }}
         >
           <div>
-            <h1 className="text-xl font-bold">Sign in to Acme Metrics</h1>
+            <h1 className="text-xl font-bold">Sign in to {productName}</h1>
             <p className="mt-1 text-sm text-muted">
               The sample account is filled in for you. Nothing is sent anywhere.
             </p>

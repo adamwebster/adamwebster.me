@@ -24,8 +24,8 @@ export default defineConfig({
         hasTouch: true,
         isMobile: true,
       },
-      // The keyboard tests are about desktop use.
-      testIgnore: 'keyboard.spec.ts',
+      // The keyboard and task tests are about desktop use.
+      testIgnore: ['keyboard.spec.ts', 'dashboard.spec.ts', 'dialog.spec.ts'],
     },
   ],
   webServer: {

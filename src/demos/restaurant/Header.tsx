@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Nav } from '@/design-system';
+import { Nav, ThemeToggle } from '@/design-system';
 import { BASE, restaurant } from './info';
 
 const NAV = [
@@ -19,13 +19,16 @@ export function Header() {
         <Link href={BASE} className="display text-2xl">
           {restaurant.name}
         </Link>
-        <Nav
-          label="Restaurant"
-          variant="underline"
-          linkAs={Link}
-          items={NAV}
-          current={pathname}
-        />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Nav
+            label="Restaurant"
+            variant="underline"
+            linkAs={Link}
+            items={NAV}
+            current={pathname}
+          />
+          <ThemeToggle className="[--toggle-radius:999px]" />
+        </div>
       </div>
     </header>
   );

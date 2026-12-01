@@ -70,6 +70,9 @@ const TOKENS: Token[] = [
   ['--nav-gap', '1.5rem, or 0.25rem for pills', 'Space between links'],
   ['--nav-radius', '--radius-control', 'Pill corner radius'],
   ['--nav-font-size', 'inherited, or 0.875rem for pills', 'Text size'],
+  ['--nav-current-background', '--accent', 'Fill of the current pill'],
+  ['--nav-current-text', '--on-accent', 'Text of the current pill'],
+  ['--nav-current-shadow', 'a faint shadow', 'Shadow of the current pill'],
 ];
 
 export default function Page() {
