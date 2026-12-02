@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { themeScript } from '@/design-system/themeScript';
+import { themeScript } from '@/design-system/components/ThemeToggle/themeScript';
 import { site } from '@/lib/site';
 import './globals.css';
 

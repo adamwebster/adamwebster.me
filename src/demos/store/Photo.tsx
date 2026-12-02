@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { cx } from '@/design-system/cx';
+import { cx } from '@/design-system/shared/cx';
 import { Product } from './products';
 
 /** A product's photograph, filling a square. */

@@ -27,11 +27,13 @@ export default function Introduction() {
         <Notes
           items={[
             <>
-              Components are in <C>src/design-system/</C>.
+              Each component has a folder in{' '}
+              <C>src/design-system/components/</C>, with its code and styles.
+              What several components share is in <C>shared/</C>.
             </>,
             <>
-              Their styles are in <C>components.css</C>, which{' '}
-              <C>src/app/globals.css</C> imports. They use Tailwind’s{' '}
+              <C>components.css</C> gathers those styles, and{' '}
+              <C>src/app/globals.css</C> imports it. They use Tailwind’s{' '}
               <C>components</C> layer, so a utility class you add wins.
             </>,
             <>
